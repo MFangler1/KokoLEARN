@@ -1,0 +1,49 @@
+name: KokoLEARN virtual tester
+
+on:
+  pull_request:
+  schedule:
+    - cron: "30 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Test scope
+        type: choice
+        options: [public, staging]
+        default: public
+
+permissions:
+  contents: read
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      QA_PUBLIC_URL: ${{ vars.QA_PUBLIC_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Check public pages
+        if: inputs.suite != 'staging'
+        run: npx playwright test public.spec.ts
+      - name: Test isolated signup and sandbox checkout
+        if: inputs.suite == 'staging'
+        env:
+          QA_RUN_STAGING: ${{ vars.QA_RUN_STAGING }}
+          QA_STAGING_URL: ${{ vars.QA_STAGING_URL }}
+          QA_MAILPIT_URL: ${{ vars.QA_MAILPIT_URL }}
+          QA_INBOX_DOMAIN: ${{ vars.QA_INBOX_DOMAIN }}
+          QA_MAILPIT_AUTH: ${{ secrets.QA_MAILPIT_AUTH }}
+        run: npx playwright test journey.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kokolearn-browser-evidence
+          path: playwright-report/
+          retention-days: 14
