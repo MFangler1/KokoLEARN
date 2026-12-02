@@ -6,7 +6,7 @@ const origin = process.env.QA_TEST_CANDIDATE === "true"
   : process.env.QA_PUBLIC_URL || "https://kokolearn.org";
 const pages = [
   "/", "/pricing", "/sign-up", "/sign-in", "/curriculum", "/blog",
-  "/for-organisations", "/what-parents-see", "/demo", "/legal/privacy",
+  "/for-organisations", "/what-parents-see", "/legal/privacy",
   "/legal/cookies", "/legal/terms", "/legal/refund", "/legal/child-safety",
 ];
 
@@ -19,6 +19,21 @@ for (const path of pages) {
     await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
   });
 }
+
+test("Demo route has the expected access behaviour", async ({ page }) => {
+  const response = await page.goto(new URL("/demo", origin).href);
+  expect(response?.ok()).toBe(true);
+  if (process.env.QA_TEST_CANDIDATE === "true") {
+    await expect(page).toHaveURL(/\/demo(?:[?#]|$)/);
+    await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
+  } else {
+    const destination = new URL(page.url());
+    expect(destination.origin).toBe(new URL(origin).origin);
+    expect(destination.pathname).toBe("/access");
+    expect(destination.searchParams.get("next")).toBe("/demo");
+    await expect(page.getByRole("heading", { name: "Access code" })).toBeVisible();
+  }
+});
 
 test("Trial link opens signup with required parent fields", async ({ page }) => {
   await page.goto(new URL("/pricing", origin).href);

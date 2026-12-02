@@ -16,6 +16,9 @@
       "service": "kokolearn-staging"
     }
   ],
+  "send_email": [
+    { "name": "SEND_EMAIL" }
+  ],
   "kv_namespaces": [
     {
       "binding": "KV",
@@ -34,6 +37,5 @@
   },
   "observability": {
     "enabled": true
-  },
-  
+  }
 }

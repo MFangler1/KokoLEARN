@@ -65,7 +65,6 @@ export default function LessonPage({ params }: { params: { lessonId: string } })
   const [lesson, setLesson] = useState<LessonData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [chatSubject, setChatSubject] = useState(subject);
-  const [chatContext, setChatContext] = useState("");
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<AnswerState[]>([]);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -144,7 +143,6 @@ export default function LessonPage({ params }: { params: { lessonId: string } })
       }
       setLesson(data.lesson);
       setChatSubject(data.lesson.subject);
-      setChatContext(data.lesson.explanation?.substring(0, 200) || "");
       lessonStartRef.current = Date.now();
       setPhase("learning");
     } catch (err) {
@@ -468,7 +466,7 @@ export default function LessonPage({ params }: { params: { lessonId: string } })
           </button>
         </div>
         {/* Tutor Chat */}
-        <TutorChat childAge={childAge} subject={chatSubject} lessonContext={chatContext} />
+        <TutorChat childAge={childAge} subject={chatSubject} />
       </div>
     );
   }
@@ -592,7 +590,7 @@ export default function LessonPage({ params }: { params: { lessonId: string } })
             )}
           </div>
           {/* Tutor Chat */}
-          <TutorChat childAge={childAge} subject={chatSubject} lessonContext={chatContext} />
+          <TutorChat childAge={childAge} subject={chatSubject} />
         </div>
       </div>
     );
@@ -768,7 +766,7 @@ export default function LessonPage({ params }: { params: { lessonId: string } })
             </Link>
           </div>
           {/* Tutor Chat */}
-          <TutorChat childAge={childAge} subject={chatSubject} lessonContext={chatContext} />
+          <TutorChat childAge={childAge} subject={chatSubject} />
         </div>
       </div>
     );

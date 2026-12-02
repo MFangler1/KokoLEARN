@@ -28,6 +28,8 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci
+      - name: Check Tutor safeguards without calling the model
+        run: node --test qa/tutor-safety.test.mjs
       - run: npx playwright install --with-deps chromium webkit
       - name: Check proposed changes in a local candidate
         if: github.event_name == 'pull_request'

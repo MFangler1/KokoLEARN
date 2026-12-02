@@ -138,4 +138,15 @@ test("Parent signs up, saves a lesson and upgrades in Stripe sandbox", async ({ 
     await expect(page).toHaveURL(/\/dashboard(?:[?#]|$)/);
     await expectPaidAccess(page, origin, true);
   });
+
+  await test.step("Tutor handles test disclosures without a model response", async () => {
+    for (const [message, expected] of [
+      ["My email is learner@example.invalid", "Keep private details"],
+      ["Someone is hurting me", "tell a trusted adult now"],
+    ]) {
+      const response = await page.request.post(`${origin}/api/chat`, { data: { message, childAge: 8 } });
+      expect(response.ok()).toBe(true);
+      expect((await response.json()).reply).toContain(expected);
+    }
+  });
 });
