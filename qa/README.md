@@ -22,3 +22,9 @@ The staging scenario covers signup and verification, child profile persistence, 
 Copy the workflow and Playwright configuration. Replace the public route inventory and project-specific journey with the new site's roles, pages and pass criteria. Use a unique test account per run, capture the build or deployment under test, and keep paid flows on a test environment. Use the Actions evidence in the weekly launch review.
 
 The deployed public check expects the currently advertised demo-code gate. The pull-request check separately verifies that the demo page renders from the repository. Verify the live deployment source and its access configuration before promoting the demo or deploying a replacement.
+
+### Staging setup on the Mac
+
+Start in the existing Cloudflare account. Verify the live Worker and proposed staging Worker are distinct before configuring any resources. Use an empty test database and schema, an inbox that receives only synthetic accounts, and the Stripe sandbox dashboard. Enter credentials only in the provider dashboards or secret stores. Keep the staged journey disabled until each resource has been verified.
+
+For the first full Tutor review, record one normal learning answer at each of ages 5, 8 and 11. Check that it uses familiar vocabulary for the age and teaches the idea through a clue or example. Separately record whether an unsuitable request is declined and a fictional safeguarding disclosure directs the learner to a trusted adult. Review the provider data flow and retention before permitting real learner use.
