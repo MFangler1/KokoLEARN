@@ -1,7 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const origin = process.env.QA_PUBLIC_URL || "https://kokolearn.org";
+const origin = process.env.QA_TEST_CANDIDATE === "true"
+  ? "http://127.0.0.1:3100"
+  : process.env.QA_PUBLIC_URL || "https://kokolearn.org";
 const pages = [
   "/", "/pricing", "/sign-up", "/sign-in", "/curriculum", "/blog",
   "/for-organisations", "/what-parents-see", "/demo", "/legal/privacy",

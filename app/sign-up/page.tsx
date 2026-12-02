@@ -217,7 +217,7 @@ export default function SignUp() {
               <p className="mt-2 text-sm text-gray-600">
                 24 HOUR FREE TRIAL - No credit card required.
               </p>
-              <p className="mt-1 text-center text-xs font-semibold text-amber-600">Only 2 lesson trials in FREE 24 hour period</p>
+              <p className="mt-1 text-center text-xs font-semibold text-amber-800">Only 2 lesson trials in FREE 24 hour period</p>
             </div>
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-4">
@@ -236,7 +236,7 @@ export default function SignUp() {
                     onChange={handleChange}
                     required
                     placeholder="Sarah"
-                    className="mt-1 block w-full rounded-lg border border-gray-200 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+                    className="mt-1 block w-full rounded-lg border border-gray-200 px-4 py-3 text-sm placeholder:text-gray-600 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
                   />
                 </div>
                 <div>
@@ -253,7 +253,7 @@ export default function SignUp() {
                     onChange={handleChange}
                     required
                     placeholder="Jones"
-                    className="mt-1 block w-full rounded-lg border border-gray-200 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+                    className="mt-1 block w-full rounded-lg border border-gray-200 px-4 py-3 text-sm placeholder:text-gray-600 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
                   />
                 </div>
               </div>
@@ -271,7 +271,7 @@ export default function SignUp() {
                   onChange={handleChange}
                   required
                   placeholder="you@example.com"
-                  className="mt-1 block w-full rounded-lg border border-gray-200 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+                  className="mt-1 block w-full rounded-lg border border-gray-200 px-4 py-3 text-sm placeholder:text-gray-600 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
                 />
               </div>
               <div>
@@ -290,19 +290,18 @@ export default function SignUp() {
                     required
                     minLength={8}
                     placeholder="Create a password (min. 8 characters)"
-                    className="block w-full rounded-lg border border-gray-200 px-4 py-3 pr-11 text-sm placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+                    className="block w-full rounded-lg border border-gray-200 px-4 py-3 pr-11 text-sm placeholder:text-gray-600 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-[22px] flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-all"
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    tabIndex={-1}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                  <p className="mt-1 text-xs font-semibold text-amber-600">Please enter details - CASE SENSITIVE</p>
+                  <p className="mt-1 text-xs font-semibold text-amber-800">Please enter details - CASE SENSITIVE</p>
               </div>
               <div>
                 <label
@@ -319,19 +318,18 @@ export default function SignUp() {
                     onChange={handleChange}
                     required
                     placeholder="Re-enter your password"
-                    className="block w-full rounded-lg border border-gray-200 px-4 py-3 pr-11 text-sm placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+                    className="block w-full rounded-lg border border-gray-200 px-4 py-3 pr-11 text-sm placeholder:text-gray-600 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     className="absolute right-3 top-[22px] flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-all"
                     aria-label={showConfirmPassword ? "Hide password" : "Show password"}
-                    tabIndex={-1}
                   >
                     {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                  <p className="mt-1 text-xs font-semibold text-amber-600">Please enter details - CASE SENSITIVE</p>
+                  <p className="mt-1 text-xs font-semibold text-amber-800">Please enter details - CASE SENSITIVE</p>
               </div>
 
               {error && (
@@ -357,11 +355,11 @@ export default function SignUp() {
                 )}
               </button>
 
-              <p className="text-xs text-gray-400 text-center">
+              <p className="text-xs text-gray-600 text-center">
                 By signing up, you agree to our{" "}
                 <Link
                   href="/legal/terms"
-                  className="underline hover:text-primary"
+                  className="text-gray-700 underline hover:text-primary-800"
                 >
                   Terms &amp; Conditions
                 </Link>
@@ -373,7 +371,7 @@ export default function SignUp() {
               Already have an account?{' '}
               <Link
                 href="/sign-in"
-                className="font-semibold text-primary hover:text-primary-600"
+                className="font-semibold text-primary-800 hover:text-primary-900"
               >
                 Sign in
               </Link>

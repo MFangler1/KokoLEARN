@@ -83,7 +83,13 @@ export default function Home() {
             <Link href="/sign-in" className="py-2.5 text-sm font-medium text-gray-600 hover:text-primary transition-colors">Sign In</Link>
             <Link href="/sign-up" className="rounded-xl bg-gradient-to-r from-primary to-secondary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all">FREE TRIAL</Link>
           </nav>
-          <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden rounded-lg p-2.5 text-gray-600 hover:bg-gray-100">
+          <button
+            type="button"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="lg:hidden rounded-lg p-2.5 text-gray-600 hover:bg-gray-100"
+          >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
@@ -113,14 +119,14 @@ export default function Home() {
           <div className="grid items-center gap-8 lg:grid-cols-2">
             <div className="animate-slide-up">
               <div className="flex flex-wrap items-center gap-2 mb-4">
-                <Link href="/curriculum" className="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary-100 transition-all">
+                <Link href="/curriculum" className="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-2.5 text-sm font-medium text-primary-800 hover:bg-primary-100 transition-all">
                   <Sparkles className="h-4 w-4" />
                   KS1 & KS2 Curriculum Aligned
                 </Link>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-700">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-900">
                   👶 Ages 5–11
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-4 py-2.5 text-sm font-medium text-purple-700">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-4 py-2.5 text-sm font-medium text-purple-900">
                   🌈 SEND Friendly
                 </span>
               </div>
@@ -146,7 +152,7 @@ export default function Home() {
               </div>
               <p className="mt-3 flex items-center gap-1.5 text-xs text-gray-500">
                 <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-green-50 text-xs text-green-600 font-bold">✓</span>
-                No credit card required. Full access for 24 hours.
+                Try two personalised lessons in 24 hours. No credit card required.
               </p>
             </div>
             <div className="relative animate-fade-in">
@@ -189,7 +195,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-8 lg:grid-cols-2">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700 mb-3">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-900 mb-3">
                   SEND Friendly Learning Support
                 </span>
                 <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">

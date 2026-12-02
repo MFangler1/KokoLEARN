@@ -29,8 +29,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
-      - name: Check public pages
-        if: inputs.suite != 'staging'
+      - name: Check proposed changes in a local candidate
+        if: github.event_name == 'pull_request'
+        env:
+          QA_TEST_CANDIDATE: "true"
+        run: npx playwright test public.spec.ts
+      - name: Check deployed public pages
+        if: github.event_name != 'pull_request' && inputs.suite != 'staging'
         run: npx playwright test public.spec.ts
       - name: Test isolated signup and sandbox checkout
         if: inputs.suite == 'staging'

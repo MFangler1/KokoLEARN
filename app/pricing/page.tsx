@@ -156,7 +156,7 @@ export default function PricingPage() {
           <div className="space-y-6">
             {[
               { q: "Can I cancel anytime?", a: "Yes. You can cancel your subscription at any time. Your access continues until the end of your billing period." },
-              { q: "Is there a free trial?", a: "Yes! You get 24 hours of full access with 2 free lessons — no credit card required." },
+              { q: "Is there a free trial?", a: "Yes. Try two personalised lessons in 24 hours without a credit card." },
               { q: "Can I switch plans?", a: "Absolutely. You can upgrade or downgrade at any time. Changes take effect on your next billing date." },
               { q: "Do you offer refunds?", a: "We offer a full refund within 14 days of purchase if you're not satisfied. See our Refund Policy for details." },
             ].map((faq) => (
@@ -172,7 +172,7 @@ export default function PricingPage() {
         <div className="mt-20 rounded-2xl bg-gradient-to-r from-primary to-secondary p-8 sm:p-12 text-center text-white">
           <h2 className="text-3xl font-bold">Start your free trial today</h2>
           <p className="mt-3 text-white/80 max-w-lg mx-auto">
-            No credit card required. Full access for 24 hours.
+            Try two personalised lessons in 24 hours. No credit card required.
           </p>
           <Link
             href="/sign-up"

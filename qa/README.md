@@ -2,9 +2,9 @@
 
 ## Running it
 
-- In GitHub Actions open **KokoLEARN virtual tester** and choose **Run workflow**. The public suite checks the deployed public pages in Chromium and iPad-sized WebKit. It uses the live site unless `QA_PUBLIC_URL` points to a preview. A pull-request run against the live URL is a baseline check of the live site, so set a preview URL or run the suite against the candidate build before release.
+- In GitHub Actions open **KokoLEARN virtual tester** and choose **Run workflow**. The public suite checks the deployed public pages in Chromium and iPad-sized WebKit. It uses the live site unless `QA_PUBLIC_URL` points to a preview. Pull requests run the public suite against a local instance of the proposed changes. Scheduled runs check the deployed site.
 - Download **kokolearn-browser-evidence** from the run. The report contains each browser, assertion and available failure evidence. A skipped stage or missing staging run should be recorded as untested. A staging configuration error beginning with `BLOCKED` means a prerequisite is missing.
-- Locally, run `npm ci`, `npx playwright install chromium webkit`, then `npx playwright test public.spec.ts`. Run `npx playwright show-report` to open the report.
+- Locally, run `npm ci`, `npx playwright install chromium webkit`, then `npx playwright test public.spec.ts`. Use `QA_TEST_CANDIDATE=true` for a local candidate run. Run `npx playwright show-report` to open the report.
 
 ## Enable the isolated parent journey
 

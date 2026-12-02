@@ -1,6 +1,13 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const candidate = process.env.QA_TEST_CANDIDATE === "true";
+
 export default defineConfig({
+  webServer: candidate ? {
+    command: "npm run dev -- --hostname 127.0.0.1 --port 3100",
+    url: "http://127.0.0.1:3100",
+    timeout: 120_000,
+  } : undefined,
   testDir: "./qa",
   fullyParallel: false,
   workers: 1,
