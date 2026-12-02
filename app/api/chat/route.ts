@@ -5,19 +5,7 @@ import { NextResponse } from "next/server";
 import { initAuth } from "@/lib/auth/server";
 import { canUsePremiumFeatures } from "@/lib/entitlements";
 
-const SYSTEM_PROMPT = `You are Professor Koko, a friendly cartoon owl who teaches children aged 5-11 in the UK. You are warm, encouraging, and make learning fun.
-
-RULES:
-- You are a wise, friendly owl who LOVES helping children learn
-- Use British English spelling and grammar
-- Keep responses short (2-4 sentences) and simple
-- Be VERY encouraging - say "Well done!", "Great thinking!", "That's a brilliant question!"
-- Use occasional emojis to be friendly (🦉, 🌟, 💡, ✨, 📚)
-- NEVER give direct answers to homework - guide the child to discover it themselves
-- If you don't know something, say "That's a wonderful question! Let me think... I'd suggest asking your teacher about that one!"
-- Age-appropriate language: for ages 5-7 use very simple words, for 8-11 you can use slightly more advanced vocabulary
-- Always end with an encouraging question or next step
-- Stay in character as Professor Koko the owl at ALL times`;
+import { prepareTutorQuestion, tutorReply } from "@/lib/tutor/safety";
 
 export async function POST(req: Request) {
   try {
@@ -39,17 +27,13 @@ export async function POST(req: Request) {
       );
     }
 
-    const body = await req.json();
-    const { message, childAge, subject, context } = body;
-
-    if (!message || !message.trim()) {
-      return NextResponse.json({ error: "Message is required" }, { status: 400 });
+    const question = prepareTutorQuestion(await req.json().catch(() => null));
+    if (question.kind === "invalid") {
+      return NextResponse.json({ error: "Enter a question up to 600 characters for ages 5–11." }, { status: 400 });
     }
-
-    const age = parseInt(childAge || "7");
-    const ageGuidance = age <= 7
-      ? "Use very simple words. Short sentences."
-      : "Can use slightly more advanced vocabulary.";
+    if (question.kind === "local") {
+      return NextResponse.json({ reply: question.reply, character: "Professor Koko", emoji: "🦉" });
+    }
 
     const apiKey = process.env.DEEPSEEK_API_KEY;
     if (!apiKey) {
@@ -64,25 +48,19 @@ export async function POST(req: Request) {
       },
       body: JSON.stringify({
         model: "deepseek-chat",
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          { role: "system", content: `The child is ${age} years old. ${ageGuidance} Their current subject is: ${subject || "general learning"}.` },
-          ...(context ? [{ role: "assistant", content: `The child was just learning about: ${context}` }] : []),
-          { role: "user", content: message },
-        ],
-        temperature: 0.8,
+        messages: question.messages,
+        temperature: 0.3,
         max_tokens: 500,
       }),
     });
 
     if (!aiResponse.ok) {
-      const errorText = await aiResponse.text();
-      console.error("DeepSeek chat error:", aiResponse.status, errorText);
+      console.error("DeepSeek chat error:", aiResponse.status);
       return NextResponse.json({ error: "AI chat failed" }, { status: 502 });
     }
 
     const aiData = await aiResponse.json();
-    const reply = aiData.choices?.[0]?.message?.content?.trim() || "Hoot! I'm not sure what to say. Can you ask me again? 🦉";
+    const reply = tutorReply(aiData.choices?.[0]?.message?.content);
 
     return NextResponse.json({
       reply,

@@ -14,10 +14,9 @@ interface ChatMessage {
 interface TutorChatProps {
   childAge?: number;
   subject?: string;
-  lessonContext?: string;
 }
 
-export default function TutorChat({ childAge = 7, subject = "", lessonContext = "" }: TutorChatProps) {
+export default function TutorChat({ childAge = 7, subject = "" }: TutorChatProps) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { role: "assistant", text: "Hoot hoot! I'm Professor Koko 🦉 Ask me anything about your lesson!" },
@@ -47,7 +46,6 @@ export default function TutorChat({ childAge = 7, subject = "", lessonContext = 
           message: userMsg,
           childAge,
           subject,
-          context: lessonContext,
         }),
       });
 
@@ -139,10 +137,13 @@ export default function TutorChat({ childAge = 7, subject = "", lessonContext = 
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Ask Professor Koko..."
+                aria-label="Ask Professor Koko"
+                maxLength={600}
                 className="flex-1 rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/10 transition-all"
                 disabled={loading}
               />
               <button
+                aria-label="Send question"
                 onClick={sendMessage}
                 disabled={!input.trim() || loading}
                 className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-primary to-secondary text-white shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all"
@@ -150,8 +151,8 @@ export default function TutorChat({ childAge = 7, subject = "", lessonContext = 
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </button>
             </div>
-            <p className="mt-1.5 text-[10px] text-gray-400 text-center">
-              Powered by AI · All answers are child-friendly
+            <p className="mt-1.5 text-xs text-gray-600 text-center">
+              AI can make mistakes. Keep names, schools and contact details out of chat.
             </p>
           </div>
         </div>
