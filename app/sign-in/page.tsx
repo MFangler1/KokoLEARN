@@ -50,6 +50,7 @@ function SignInContent() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaAttempt, setCaptchaAttempt] = useState(0);
 
   // Post-sign-in destination chooser
   const [showChooser, setShowChooser] = useState(false);
@@ -104,6 +105,9 @@ function SignInContent() {
       const message =
         err instanceof Error ? err.message : "Invalid email or password.";
       setError(message);
+      // A submitted Turnstile token may have been used even if sign-in failed.
+      setCaptchaToken("");
+      setCaptchaAttempt((attempt) => attempt + 1);
     } finally {
       setLoading(false);
     }
@@ -302,6 +306,7 @@ function SignInContent() {
                 <input
                   type="email"
                   id="email"
+                  aria-describedby="email-case-hint"
                   autoCapitalize="none"
                   value={email}
                   onChange={(e) => {
@@ -312,6 +317,7 @@ function SignInContent() {
                   placeholder="you@example.com"
                   className="mt-1 block w-full rounded-lg border border-gray-200 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
                 />
+                <p id="email-case-hint" className="mt-1 text-xs text-gray-600">Capital letters in your email don’t matter.</p>
               </div>
               <div>
                 <label
@@ -366,7 +372,7 @@ function SignInContent() {
                 </div>
               )}
 
-              <TurnstileWidget onToken={setCaptchaToken} className="flex justify-center" />
+              <TurnstileWidget key={captchaAttempt} onToken={setCaptchaToken} className="flex justify-center" />
 
               <button
                 type="submit"
