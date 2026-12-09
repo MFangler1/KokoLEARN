@@ -75,7 +75,7 @@ function SignInContent() {
 
     try {
       const result = await signIn.email({
-        email,
+        email: email.trim().toLowerCase(),
         password,
         fetchOptions: {
           headers: { "x-captcha-response": captchaToken },
@@ -130,7 +130,7 @@ function SignInContent() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: forgotEmail,
+          email: forgotEmail.trim().toLowerCase(),
           redirectTo: `${window.location.origin}/reset-password`,
         }),
       });
@@ -302,6 +302,7 @@ function SignInContent() {
                 <input
                   type="email"
                   id="email"
+                  autoCapitalize="none"
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
@@ -332,7 +333,7 @@ function SignInContent() {
                     placeholder="Enter your password"
                     className="block w-full rounded-lg border border-gray-200 px-4 py-3 pr-11 text-sm placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
                   />
-                  <p className="mt-1 text-xs font-semibold text-amber-600">Please enter details - CASE SENSITIVE</p>
+                  <p className="mt-1 text-xs font-semibold text-amber-600">Passwords are case-sensitive.</p>
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
@@ -430,6 +431,7 @@ function SignInContent() {
                     <input
                       type="email"
                       id="forgot-email"
+                      autoCapitalize="none"
                       value={forgotEmail}
                       onChange={(e) => {
                         setForgotEmail(e.target.value);
