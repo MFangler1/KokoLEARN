@@ -52,7 +52,7 @@ export default function SignUp() {
 
     try {
       await signUp.email({
-        email: form.email,
+        email: form.email.trim().toLowerCase(),
         password: form.password,
         name: `${form.firstName} ${form.lastName}`.trim(),
         callbackURL: "/sign-in?message=verified",
@@ -267,6 +267,7 @@ export default function SignUp() {
                 <input
                   type="email"
                   id="email"
+                  autoCapitalize="none"
                   value={form.email}
                   onChange={handleChange}
                   required
@@ -301,7 +302,7 @@ export default function SignUp() {
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                  <p className="mt-1 text-xs font-semibold text-amber-800">Please enter details - CASE SENSITIVE</p>
+                  <p className="mt-1 text-xs font-semibold text-amber-800">Passwords are case-sensitive.</p>
               </div>
               <div>
                 <label
@@ -329,7 +330,7 @@ export default function SignUp() {
                     {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                  <p className="mt-1 text-xs font-semibold text-amber-800">Please enter details - CASE SENSITIVE</p>
+                  <p className="mt-1 text-xs font-semibold text-amber-800">Re-enter your password exactly as above.</p>
               </div>
 
               {error && (
