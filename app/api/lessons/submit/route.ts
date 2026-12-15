@@ -1,6 +1,7 @@
 // ── Lesson Answer Submission API ──
 // Saves individual answers and calculates final scores
 
+import { scoreAnswer } from "@/lib/lessons/score-answer";
 import { NextResponse } from "next/server";
 import { getSupabase } from "@/lib/supabase/server";
 import { getDb } from "@/lib/db";
@@ -55,21 +56,18 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Please answer every question before submitting" }, { status: 400 });
     }
 
-    const normalizedAnswers = answers.map((answer: { questionIndex?: number; selectedAnswer?: number }) => {
-      const questionIndex = Number(answer.questionIndex);
-      const selectedAnswer = Number(answer.selectedAnswer);
-      const question = questions[questionIndex];
-      if (!question || !Number.isInteger(selectedAnswer) || selectedAnswer < 0 || selectedAnswer >= question.options.length) {
-        throw new Error("Invalid lesson answer");
+    const normalizedAnswers = [];
+    const seen = new Set<number>();
+    for (const answer of answers) {
+      const questionIndex = answer?.questionIndex;
+      const question = Number.isInteger(questionIndex) ? questions[questionIndex] : undefined;
+      const scored = question && scoreAnswer(answer.selectedAnswer, question.correctIndex, question.options.length);
+      if (!scored || seen.has(questionIndex)) {
+        return NextResponse.json({ error: "Invalid lesson answer" }, { status: 400 });
       }
-      const correctAnswer = Number(question.correctIndex);
-      return {
-        questionIndex,
-        selectedAnswer,
-        correctAnswer,
-        isCorrect: selectedAnswer === correctAnswer,
-      };
-    });
+      seen.add(questionIndex);
+      normalizedAnswers.push({ questionIndex, ...scored });
+    }
 
     // Save answers after verifying them against the server-side lesson.
     const answerRows = normalizedAnswers.map((a) => ({
