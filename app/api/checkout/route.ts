@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { PRICE_IDS } from "@/lib/stripe/server";
+import { checkoutPrice, checkoutSiteUrl } from "@/lib/stripe/checkout-config";
 import { getStripe } from "@/lib/stripe/server";
 import type { PlanType, BillingInterval } from "@/lib/stripe/server";
 import { initAuth } from "@/lib/auth/server";
@@ -19,6 +20,8 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { plan, interval, addon, childId }: { plan: PlanType; interval: BillingInterval; addon?: string; childId?: string } =
       body;
+
+    const siteUrl = checkoutSiteUrl(process.env, "https://kokolearn.org");
 
     // If purchasing the Professional Report add-on (per child)
     if (addon === "professional_report") {
@@ -44,8 +47,8 @@ export async function POST(req: Request) {
           addon: "professional_report",
           child_id: childId,
         },
-        success_url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://kokolearn.org"}/dashboard/reports?report=active`,
-        cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://kokolearn.org"}/dashboard/reports`,
+        success_url: `${siteUrl}/dashboard/reports?report=active`,
+        cancel_url: `${siteUrl}/dashboard/reports`,
       });
 
       return NextResponse.json({ url: checkout.url });
@@ -67,8 +70,8 @@ export async function POST(req: Request) {
           user_id: session.user.id,
           addon: "extended_questions",
         },
-        success_url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://kokolearn.org"}/dashboard?upgraded=1`,
-        cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://kokolearn.org"}/dashboard`,
+        success_url: `${siteUrl}/dashboard?upgraded=1`,
+        cancel_url: `${siteUrl}/dashboard`,
       });
 
       return NextResponse.json({ url: checkout.url });
@@ -81,13 +84,10 @@ export async function POST(req: Request) {
       );
     }
 
-    const priceId = PRICE_IDS[plan]?.[interval];
+    const priceId = checkoutPrice(process.env, plan, interval, PRICE_IDS[plan]?.[interval]);
     if (!priceId) {
       return NextResponse.json({ error: "Invalid plan" }, { status: 400 });
     }
-
-    const siteUrl =
-      process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
 
     const stripeSession = await stripe.checkout.sessions.create({
       mode: "subscription",

@@ -4,6 +4,7 @@ import { initAuth } from "@/lib/auth/server";
 import { getDb } from "@/lib/db";
 import { referrals } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
+import { referralCodeForUser } from "@/lib/referrals/code";
 
 export async function POST(req: Request) {
   try {
@@ -24,7 +25,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ code: existing.referralCode, url: `https://kokolearn.org?ref=${existing.referralCode}` });
     }
 
-    const code = session.user.id.slice(0, 8).toUpperCase();
+    const code = await referralCodeForUser(session.user.id);
 
     await db.insert(referrals).values({
       id: crypto.randomUUID(),
@@ -33,9 +34,11 @@ export async function POST(req: Request) {
       referralCode: code,
       status: "active",
       createdAt: new Date(),
-    });
+    }).onConflictDoNothing({ target: referrals.referralCode });
 
-    return NextResponse.json({ code, url: `https://kokolearn.org?ref=${code}` });
+    const saved = await db.select().from(referrals).where(eq(referrals.referrerUserId, session.user.id)).get();
+    if (!saved) return NextResponse.json({ error: "Referral code unavailable" }, { status: 503 });
+    return NextResponse.json({ code: saved.referralCode, url: `https://kokolearn.org?ref=${saved.referralCode}` });
   } catch (err) {
     console.error("Referral generate error:", err);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
