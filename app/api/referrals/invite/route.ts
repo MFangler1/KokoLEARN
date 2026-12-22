@@ -4,6 +4,7 @@ import { initAuth } from "@/lib/auth/server";
 import { getDb } from "@/lib/db";
 import { referrals } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
+import { referralCodeForUser } from "@/lib/referrals/code";
 
 export async function POST(req: Request) {
   try {
@@ -13,7 +14,7 @@ export async function POST(req: Request) {
 
     const body = await req.json();
     const { email } = body;
-    if (!email || !email.includes("@")) {
+    if (typeof email !== "string" || !email.includes("@")) {
       return NextResponse.json({ error: "Valid email required" }, { status: 400 });
     }
 
@@ -30,7 +31,7 @@ export async function POST(req: Request) {
     if (existing) {
       code = existing.referralCode;
     } else {
-      code = session.user.id.slice(0, 8).toUpperCase();
+      code = await referralCodeForUser(session.user.id);
       await db.insert(referrals).values({
         id: crypto.randomUUID(),
         referrerUserId: session.user.id,
@@ -38,7 +39,10 @@ export async function POST(req: Request) {
         referralCode: code,
         status: "sent",
         createdAt: new Date(),
-      });
+      }).onConflictDoNothing({ target: referrals.referralCode });
+      const saved = await db.select().from(referrals).where(eq(referrals.referrerUserId, session.user.id)).get();
+      if (!saved) return NextResponse.json({ error: "Referral code unavailable" }, { status: 503 });
+      code = saved.referralCode;
     }
 
     const refUrl = `https://kokolearn.org?ref=${code}`;

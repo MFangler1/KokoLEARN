@@ -17,7 +17,9 @@
     }
   ],
   "send_email": [
-    { "name": "SEND_EMAIL" }
+    {
+      "name": "SEND_EMAIL"
+    }
   ],
   "kv_namespaces": [
     {
@@ -37,5 +39,8 @@
   },
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "KOKOLEARN_ENV": "staging"
   }
 }
