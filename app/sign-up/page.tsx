@@ -1,17 +1,37 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, ArrowLeft, Loader2, Eye, EyeOff } from "lucide-react";
+import { Sparkles, Loader2, Eye, EyeOff } from "lucide-react";
 import BackButton from "../components/BackButton";
 import HomeButton from "../components/HomeButton";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { signUp } from "@/lib/auth/client";
+import { PAID_PLANS, parsePlan, subscribePath } from "@/lib/plans";
 
 export default function SignUp() {
-  const router = useRouter();
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-white">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      }
+    >
+      <SignUpContent />
+    </Suspense>
+  );
+}
+
+function SignUpContent() {
+  // Set when a parent arrives from a "Subscribe Now" button.
+  const planId = parsePlan(useSearchParams().get("plan"));
+  const plan = planId ? PAID_PLANS[planId] : null;
+  const signInHref = planId
+    ? `/sign-in?redirect=${encodeURIComponent(subscribePath(planId))}`
+    : "/sign-in";
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -51,15 +71,22 @@ export default function SignUp() {
     setLoading(true);
 
     try {
-      await signUp.email({
+      const result = await signUp.email({
         email: form.email,
         password: form.password,
         name: `${form.firstName} ${form.lastName}`.trim(),
-        callbackURL: "/sign-in?message=verified",
+        callbackURL: planId
+          ? `/sign-in?message=verified&redirect=${encodeURIComponent(subscribePath(planId))}`
+          : "/sign-in?message=verified",
         fetchOptions: {
           headers: { "x-captcha-response": captchaToken },
         },
       });
+
+      // The auth client returns failures instead of throwing them.
+      if (result?.error) {
+        throw new Error(result.error.message || "Something went wrong. Try again.");
+      }
 
       // The welcome email and staff notification are sent server-side by the
       // auth database hook when the user row is created — no client call needed.
@@ -89,15 +116,17 @@ export default function SignUp() {
           />
           <h1 className="mt-4 text-2xl font-bold text-gray-900">Check your inbox</h1>
           <p className="mt-3 text-sm leading-relaxed text-gray-600">
-            We&apos;ve sent a confirmation link to <strong>{form.email}</strong>. Click it and your
-            child&apos;s free 24-hour trial starts straight away.
+            We&apos;ve sent a confirmation link to <strong>{form.email}</strong>.{" "}
+            {plan
+              ? `Click it, then confirm your ${plan.name} plan and pay securely.`
+              : "Click it and your child\u2019s free 24-hour trial starts straight away."}
           </p>
           <div className="mt-5 rounded-xl bg-amber-50 px-4 py-3 text-left text-xs text-amber-700">
             Can&apos;t see it? Check your spam folder and mark it as <strong>Not spam</strong> so future
             emails reach you. The link is valid for one hour.
           </div>
           <Link
-            href="/sign-in"
+            href={signInHref}
             className="mt-6 inline-block rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-semibold text-gray-700 transition-all hover:border-primary/30 hover:text-primary"
           >
             Already confirmed? Sign in
@@ -212,12 +241,28 @@ export default function SignUp() {
                 <Sparkles className="h-7 w-7 text-primary" />
               </div>
               <h1 className="mt-4 text-2xl font-bold text-gray-900">
-                Start Your FREE 24 Hour Trial
+                {plan ? `Subscribe to ${plan.name}` : "Start Your FREE 24 Hour Trial"}
               </h1>
-              <p className="mt-2 text-sm text-gray-600">
-                24 HOUR FREE TRIAL - No credit card required.
-              </p>
-              <p className="mt-1 text-center text-xs font-semibold text-amber-800">Only 2 lesson trials in FREE 24 hour period</p>
+              {plan ? (
+                <>
+                  <p className="mt-2 text-sm text-gray-600">
+                    <strong>{plan.price} per month.</strong> {plan.summary}.
+                  </p>
+                  <p className="mt-1 text-sm text-gray-600">
+                    Create your account and confirm your email. You&apos;ll pay on the next step.
+                  </p>
+                  <Link href="/sign-up" className="mt-2 text-xs text-gray-700 underline hover:text-primary-800">
+                    I&apos;d rather start with the free trial
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <p className="mt-2 text-sm text-gray-600">
+                    24 HOUR FREE TRIAL - No credit card required.
+                  </p>
+                  <p className="mt-1 text-center text-xs font-semibold text-amber-800">Only 2 lesson trials in FREE 24 hour period</p>
+                </>
+              )}
             </div>
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-4">
@@ -351,7 +396,7 @@ export default function SignUp() {
                     Creating your account…
                   </span>
                 ) : (
-                  "Start Learning Free →"
+                  plan ? "Create account and continue →" : "Start Learning Free →"
                 )}
               </button>
 
@@ -370,7 +415,7 @@ export default function SignUp() {
             <p className="mt-6 text-center text-sm text-gray-500 border-t border-gray-100 pt-6">
               Already have an account?{' '}
               <Link
-                href="/sign-in"
+                href={signInHref}
                 className="font-semibold text-primary-800 hover:text-primary-900"
               >
                 Sign in

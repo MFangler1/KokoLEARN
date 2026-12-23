@@ -547,9 +547,9 @@ export default function Home() {
           </FadeInSection>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { name: "24 Hour Trial", price: "£0", period: "24 hours free", popular: false, features: ["2 personalised lessons", "Voice narration", "Basic progress tracking"] },
-              { name: "Premium", price: "£9.99", period: "per month", popular: true, features: ["Unlimited lessons", "Voice narration", "Full progress reports", "1 child"] },
-              { name: "Family", price: "£19.99", period: "per month", popular: false, features: ["Everything in Premium", "Up to 4 children", "Shared dashboard", "Priority support"] },
+              { name: "24 Hour Trial", price: "£0", period: "24 hours free", popular: false, features: ["2 personalised lessons", "Voice narration", "Basic progress tracking"], href: "/sign-up", cta: "Start Free Trial" },
+              { name: "Premium", price: "£9.99", period: "per month", popular: true, features: ["Unlimited lessons", "Voice narration", "Full progress reports", "1 child"], href: "/sign-up?plan=premium", cta: "Choose Premium" },
+              { name: "Family", price: "£19.99", period: "per month", popular: false, features: ["Everything in Premium", "Up to 4 children", "Shared dashboard", "Priority support"], href: "/sign-up?plan=family", cta: "Choose Family" },
             ].map((plan) => (
               <FadeInSection key={plan.name}>
                 <div className={`relative rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${plan.popular ? "border-2 border-primary bg-white shadow-lg shadow-primary/10" : "border border-primary-100/30 bg-white shadow-sm hover:shadow-md"}`}>
@@ -571,8 +571,8 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <Link href="/sign-up" className={`mt-4 block rounded-xl px-5 py-2.5 text-center text-sm font-semibold transition-all ${plan.popular ? "bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/25 hover:shadow-xl" : "border border-primary text-primary hover:bg-primary-50"}`}>
-                    Start Your Journey
+                  <Link href={plan.href} className={`mt-4 block rounded-xl px-5 py-2.5 text-center text-sm font-semibold transition-all ${plan.popular ? "bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/25 hover:shadow-xl" : "border border-primary text-primary hover:bg-primary-50"}`}>
+                    {plan.cta}
                   </Link>
                 </div>
               </FadeInSection>

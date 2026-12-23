@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Brain, ArrowLeft, Loader2, Eye, EyeOff, Mail, Home, LayoutDashboard, CheckCircle2, PlusCircle } from "lucide-react";
 import { signIn } from "@/lib/auth/client";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import { safeInternalPath } from "@/lib/plans";
 
 // Where the user chose to land after signing in, remembered across sessions
 const DESTINATION_KEY = "kokolearn_signin_destination";
@@ -41,7 +42,7 @@ export default function SignIn() {
 function SignInContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const explicitRedirect = searchParams.get("redirect");
+  const explicitRedirect = safeInternalPath(searchParams.get("redirect"));
   const message = searchParams.get("message");
 
   const [email, setEmail] = useState("");

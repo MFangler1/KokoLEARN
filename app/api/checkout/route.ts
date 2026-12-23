@@ -3,6 +3,7 @@ import { PRICE_IDS } from "@/lib/stripe/server";
 import { getStripe } from "@/lib/stripe/server";
 import type { PlanType, BillingInterval } from "@/lib/stripe/server";
 import { initAuth } from "@/lib/auth/server";
+import { hasPremium } from "@/lib/entitlements";
 
 export async function POST(req: Request) {
   try {
@@ -84,6 +85,14 @@ export async function POST(req: Request) {
     const priceId = PRICE_IDS[plan]?.[interval];
     if (!priceId) {
       return NextResponse.json({ error: "Invalid plan" }, { status: 400 });
+    }
+
+    // A second checkout would create a second subscription and bill them twice.
+    if (await hasPremium(session.user.id)) {
+      return NextResponse.json(
+        { error: "You already have a paid plan. To change it, email support@kokolearn.org." },
+        { status: 409 }
+      );
     }
 
     const siteUrl =

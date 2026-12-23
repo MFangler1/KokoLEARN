@@ -1,5 +1,6 @@
 import { type NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { parsePlan, safeInternalPath, subscribePath } from "@/lib/plans";
 
 // Better Auth session cookie name(s)
 // On Cloudflare Workers (HTTPS), Better Auth uses the __Secure- prefix
@@ -14,7 +15,7 @@ function hasSessionCookie(request: NextRequest): boolean {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  const protectedPaths = ["/dashboard", "/onboarding", "/lessons"];
+  const protectedPaths = ["/dashboard", "/onboarding", "/lessons", "/subscribe"];
   const authPaths = ["/sign-in", "/sign-up"];
 
   const isProtected = protectedPaths.some((p) => pathname.startsWith(p));
@@ -24,16 +25,21 @@ export function middleware(request: NextRequest) {
     if (!hasSessionCookie(request)) {
       const url = request.nextUrl.clone();
       url.pathname = "/sign-in";
-      url.searchParams.set("redirect", request.nextUrl.pathname);
+      url.search = "";
+      // Keep the query too, so /subscribe?plan=family still knows the plan.
+      url.searchParams.set("redirect", request.nextUrl.pathname + request.nextUrl.search);
       return NextResponse.redirect(url);
     }
   }
 
   if (isAuthPage) {
     if (hasSessionCookie(request)) {
-      const url = request.nextUrl.clone();
-      url.pathname = "/dashboard";
-      return NextResponse.redirect(url);
+      // Already signed in: carry on to the plan or page they asked for.
+      const plan = parsePlan(request.nextUrl.searchParams.get("plan"));
+      const destination = plan
+        ? subscribePath(plan)
+        : safeInternalPath(request.nextUrl.searchParams.get("redirect")) ?? "/dashboard";
+      return NextResponse.redirect(new URL(destination, request.url));
     }
   }
 
@@ -45,6 +51,7 @@ export const config = {
     "/dashboard/:path*",
     "/onboarding/:path*",
     "/lessons/:path*",
+    "/subscribe",
     "/sign-in",
     "/sign-up",
   ],
