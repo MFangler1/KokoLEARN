@@ -6,7 +6,7 @@ import { getStripe } from "@/lib/stripe/server";
 import { checkoutMayGrant, stripeMode } from "@/lib/stripe/checkout-config";
 import { getDb } from "@/lib/db";
 import { subscriptions, reportAddons } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 
 /**
  * Map a Stripe subscription status to the app's stored status.
@@ -115,7 +115,7 @@ export async function POST(req: Request) {
               await db
                 .update(reportAddons)
                 .set({ status: "active", stripeSubscriptionId: subId, updatedAt: now })
-                .where(eq(reportAddons.userId, userId));
+                .where(and(eq(reportAddons.userId, userId), eq(reportAddons.childId, childId)));
             } else {
               await db.insert(reportAddons).values({
                 userId,
