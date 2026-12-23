@@ -92,6 +92,7 @@ export default function TermsPage() {
               <h2 className="text-xl font-semibold text-gray-900">7. Payments</h2>
               <ul className="mt-2 list-disc pl-6 space-y-1">
                 <li>KokoLearn.org offers monthly subscription plans at the prices shown on our <Link href="/pricing" className="text-secondary hover:underline">pricing page</Link>. They renew automatically until cancelled</li>
+                <li>To cancel, sign in and choose <Link href="/dashboard/plan" className="text-secondary hover:underline">My Plan</Link> on your dashboard, or email <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a>. You can use your plan until the end of the period you have paid for</li>
                 <li>Payment is processed securely through our payment partner</li>
                 <li>A free trial is available for new users (limited per IP address)</li>
                 <li>Refunds are subject to our <Link href="/legal/refund" className="text-secondary hover:underline">Refund Policy</Link></li>

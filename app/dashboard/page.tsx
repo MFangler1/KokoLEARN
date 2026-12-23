@@ -628,10 +628,10 @@ export default function Dashboard() {
               </button>
             )}
             {isPremium && (
-              <span className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary-50 px-4 py-1.5 text-sm font-medium text-primary">
+              <Link href="/dashboard/plan" className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary-50 px-4 py-1.5 text-sm font-medium text-primary hover:underline">
                 <Star className="h-4 w-4 fill-primary" />
                 {user.plan === "family" ? "Family" : "Premium"}
-              </span>
+              </Link>
             )}
             <Link
               href="/dashboard/reports"
@@ -736,6 +736,7 @@ export default function Dashboard() {
                       bg: "bg-primary-50",
                     }]
                 ),
+                { icon: <Star className="h-5 w-5" />, label: "My Plan", desc: "See or cancel your plan", href: "/dashboard/plan", color: "text-primary", bg: "bg-primary-50", onClick: undefined },
                 { icon: <LogOut className="h-5 w-5" />, label: "Sign Out", desc: "End your session", onClick: handleSignOut, color: "text-gray-500", bg: "bg-gray-100" },
               ] as const
             ).map((action: any) => {
@@ -974,6 +975,7 @@ export default function Dashboard() {
                       bg: "bg-primary-50",
                     }]
                 ),
+                { icon: <Star className="h-5 w-5" />, label: "My Plan", desc: "See or cancel your plan", href: "/dashboard/plan", color: "text-primary", bg: "bg-primary-50", onClick: undefined },
                 { icon: <LogOut className="h-5 w-5" />, label: "Sign Out", desc: "End your session", onClick: handleSignOut, color: "text-gray-500", bg: "bg-gray-100" },
               ] as const
             ).map((action: any) => {

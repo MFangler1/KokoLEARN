@@ -45,6 +45,9 @@ export default function RefundPage() {
               <p className="mt-2">
                 KokoLearn.org offers various monthly subscription plans. Once you purchase, subscriptions renew automatically unless cancelled before the renewal date.
               </p>
+              <p className="mt-2">
+                To cancel, sign in and choose <Link href="/dashboard/plan" className="text-secondary hover:underline">My Plan</Link> on your dashboard, or email <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a>. You can use your plan until the end of the period you have paid for.
+              </p>
             </section>
 
             <section>

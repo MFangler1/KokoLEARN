@@ -194,6 +194,25 @@ export function verifyEmailTemplate(params: { name?: string; url: string }): { s
   };
 }
 
+export function planCancelledEmail(params: { plan: string; periodEnd: number | null }): { subject: string; html: string } {
+  const until = params.periodEnd
+    ? new Date(params.periodEnd * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" })
+    : "the end of the period you have paid for";
+  return {
+    subject: "Your KokoLearn.org plan is cancelled",
+    html: wrapper(
+      `
+      ${h1("Your plan is cancelled")}
+      ${p(`We have cancelled ${params.plan}. You can use it until ${until}, and you will not be charged again.`)}
+      ${p("Changed your mind? Sign in before then and choose My Plan on your dashboard to keep it.")}
+      ${p("If you did not ask for this, please reply to this email.", true)}
+      `,
+      "Your plan is cancelled",
+      { preheader: `You can use your plan until ${until}.` }
+    ),
+  };
+}
+
 // ── Lifecycle (drip) emails ──
 
 export function trialEndedEmail(params: { name?: string; unsubscribeUrl?: string }): { subject: string; html: string } {

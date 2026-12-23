@@ -44,6 +44,8 @@ export async function POST(req: Request) {
         branding_settings: { display_name: "AiConsultancy.org.uk Grimsby" },
         line_items: [{ price: priceId, quantity: 1 }],
         customer_email: session.user.email,
+        // Copied onto the subscription so the parent can cancel it from My Plan.
+        subscription_data: { metadata: { user_id: session.user.id } },
         metadata: {
           user_id: session.user.id,
           addon: "professional_report",
@@ -68,6 +70,8 @@ export async function POST(req: Request) {
         payment_method_types: ["card"],
         branding_settings: { display_name: "AiConsultancy.org.uk Grimsby" },
         line_items: [{ price: priceId, quantity: 1 }],
+        customer_email: session.user.email,
+        subscription_data: { metadata: { user_id: session.user.id } },
         metadata: {
           user_id: session.user.id,
           addon: "extended_questions",

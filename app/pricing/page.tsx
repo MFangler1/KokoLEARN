@@ -155,7 +155,7 @@ export default function PricingPage() {
           <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">Frequently Asked Questions</h2>
           <div className="space-y-6">
             {[
-              { q: "Can I cancel anytime?", a: "Yes. You can cancel your subscription at any time. Your access continues until the end of your billing period." },
+              { q: "Can I cancel anytime?", a: "Yes. Sign in and choose My Plan on your dashboard. Your access continues until the end of your billing period." },
               { q: "Is there a free trial?", a: "Yes. Try 2 personalised lessons free, without a credit card. There is no time limit." },
               { q: "Can I switch plans?", a: "Absolutely. You can upgrade or downgrade at any time. Changes take effect on your next billing date." },
               { q: "Do you offer refunds?", a: "We offer a full refund within 14 days of purchase if you're not satisfied. See our Refund Policy for details." },

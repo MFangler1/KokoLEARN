@@ -15,6 +15,7 @@ export function planCheckout(options: {
     line_items: [{ price: options.priceId, quantity: 1 }],
     customer_email: options.email,
     metadata: { user_id: options.userId, plan: options.plan },
+    subscription_data: { metadata: { user_id: options.userId } },
     success_url: `${options.siteUrl}/subscribe/done?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${options.siteUrl}/pricing`,
   } satisfies Stripe.Checkout.SessionCreateParams;
