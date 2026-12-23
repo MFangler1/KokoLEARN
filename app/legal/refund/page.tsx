@@ -36,7 +36,7 @@ export default function RefundPage() {
             <section>
               <h2 className="text-xl font-semibold text-gray-900">Free Trial</h2>
               <p className="mt-2">
-                KokoLearn.org offers a free trial for new users. The trial lasts 24 hours and includes 2 personalised lessons, voice narration and basic progress tracking for 1 child. No payment is required to start the trial, and it ends automatically — you are never auto-charged.
+                KokoLearn.org offers a free trial for new users. The trial includes 2 personalised lessons, voice narration and basic progress tracking for 1 child. No payment is required to start the trial, and it has no time limit. When you have used both lessons you can choose a paid plan. You are never charged automatically.
               </p>
             </section>
 

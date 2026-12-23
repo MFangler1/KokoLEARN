@@ -339,7 +339,7 @@ export default function OrganisationsPage() {
             </div>
           </div>
           <div className="mt-8 border-t border-primary-100/30 pt-6 text-center">
-            <p className="text-xs text-gray-400">&copy; {today} KokoLearn.org. A PAD-CIC initiative.</p>
+            <p className="text-xs text-gray-400">&copy; {today} KokoLearn is a brand of AiConsultancy.org.uk (Grimsby).</p>
           </div>
         </div>
       </footer>

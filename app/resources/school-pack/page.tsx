@@ -56,7 +56,7 @@ export default function SchoolPackPage() {
           KokoLearn for Schools &amp; Organisations
         </h1>
         <p className="mt-2 text-base text-gray-600">Information pack for settings and trusts</p>
-        <p className="mt-1 text-xs text-gray-400">kokolearn.org &nbsp;·&nbsp; support@kokolearn.org &nbsp;·&nbsp; A PAD-CIC initiative</p>
+        <p className="mt-1 text-xs text-gray-400">kokolearn.org &nbsp;·&nbsp; support@kokolearn.org &nbsp;·&nbsp; A brand of AiConsultancy.org.uk</p>
       </header>
 
       {/* ── What it is ── */}
@@ -155,7 +155,7 @@ export default function SchoolPackPage() {
         </p>
         <div className="mt-4 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
           <div>
-            <p className="text-sm font-semibold text-gray-900">Start your free 24-hour trial</p>
+            <p className="text-sm font-semibold text-gray-900">Start with 2 free lessons</p>
             <p className="mt-1 text-xs leading-relaxed text-gray-600">
               Scan the code, create your account, and choose your child&apos;s interests.
               No payment details are needed for the trial. Questions? Email
@@ -176,7 +176,7 @@ export default function SchoolPackPage() {
       </section>
 
       <footer className="mt-8 border-t border-gray-200 pt-4 text-center text-[11px] text-gray-400">
-        KokoLearn.org — personalised learning aligned to the UK National Curriculum. A PAD-CIC initiative.
+        KokoLearn.org — personalised learning aligned to the UK National Curriculum. A brand of AiConsultancy.org.uk.
         <br />
         support@kokolearn.org &nbsp;·&nbsp; kokolearn.org/for-organisations
       </footer>

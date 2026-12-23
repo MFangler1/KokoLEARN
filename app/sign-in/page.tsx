@@ -261,7 +261,7 @@ function SignInContent() {
                   </span>
                 </button>
               </div>
-              <p className="mt-4 text-center text-xs font-medium text-gray-500">Only 2 lesson trials in FREE 24 hour period</p>
+              <p className="mt-4 text-center text-xs font-medium text-gray-500">Your free trial includes 2 lessons</p>
               <label className="mt-5 flex items-start gap-2.5 text-xs text-gray-500">
                 <input
                   type="checkbox"

@@ -135,7 +135,7 @@ export default function BlogPage() {
             {/* Quick CTA */}
             <div className="rounded-2xl bg-gradient-to-br from-primary to-secondary p-6 text-white shadow-lg">
               <h3 className="font-bold text-lg">Try KokoLearn FREE</h3>
-              <p className="mt-1 text-sm text-white/80">Two personalised lessons in 24 hours. No credit card required.</p>
+              <p className="mt-1 text-sm text-white/80">Try 2 personalised lessons free. No credit card required.</p>
               <Link href="/sign-up" className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-primary shadow-md hover:bg-gray-100 transition-all">
                 Start Free Trial <ArrowRight className="h-4 w-4" />
               </Link>
@@ -196,7 +196,7 @@ export default function BlogPage() {
             </div>
           </div>
           <div className="mt-8 border-t border-primary-100/30 pt-6 text-center">
-            <p className="text-xs text-gray-400">&copy; {today} KokoLearn.org. A PAD-CIC initiative.</p>
+            <p className="text-xs text-gray-400">&copy; {today} KokoLearn is a brand of AiConsultancy.org.uk (Grimsby).</p>
           </div>
         </div>
       </footer>

@@ -88,7 +88,7 @@ export default function CurriculumPage() {
         {/* CTA */}
         <div className="text-center">
           <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-8 py-4 text-lg font-semibold text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
-            Start your FREE 24 Hour Trial
+            Start with 2 free lessons
             <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
           </Link>
           <p className="mt-2 text-xs text-gray-400">No credit card needed</p>

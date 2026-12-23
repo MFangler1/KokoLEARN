@@ -385,7 +385,7 @@ export default function FeatureModal({ feature, onClose }: FeatureModalProps) {
               className={`group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r ${feature.gradient} px-6 py-3 text-base font-semibold text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all`}
               onClick={onClose}
             >
-              Start Your FREE 24 Hour Trial
+              Start with 2 free lessons
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <p className="text-xs text-gray-400">— No credit card needed</p>

@@ -325,7 +325,7 @@ export async function POST(request: NextRequest) {
               run: { size: 16, color: "999999" },
             }),
             new Paragraph({
-              text: "A PAD-CIC initiative · https://kokolearn.org",
+              text: "A brand of AiConsultancy.org.uk · https://kokolearn.org",
               alignment: AlignmentType.CENTER,
               run: { size: 16, color: "999999" },
             }),

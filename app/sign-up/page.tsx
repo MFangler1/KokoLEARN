@@ -119,7 +119,7 @@ function SignUpContent() {
             We&apos;ve sent a confirmation link to <strong>{form.email}</strong>.{" "}
             {plan
               ? `Click it, then confirm your ${plan.name} plan and pay securely.`
-              : "Click it and your child\u2019s free 24-hour trial starts straight away."}
+              : "Click it and your child\u2019s 2 free lessons are ready to start."}
           </p>
           <div className="mt-5 rounded-xl bg-amber-50 px-4 py-3 text-left text-xs text-amber-700">
             Can&apos;t see it? Check your spam folder and mark it as <strong>Not spam</strong> so future
@@ -241,7 +241,7 @@ function SignUpContent() {
                 <Sparkles className="h-7 w-7 text-primary" />
               </div>
               <h1 className="mt-4 text-2xl font-bold text-gray-900">
-                {plan ? `Subscribe to ${plan.name}` : "Start Your FREE 24 Hour Trial"}
+                {plan ? `Subscribe to ${plan.name}` : "Start With 2 Free Lessons"}
               </h1>
               {plan ? (
                 <>
@@ -258,9 +258,9 @@ function SignUpContent() {
               ) : (
                 <>
                   <p className="mt-2 text-sm text-gray-600">
-                    24 HOUR FREE TRIAL - No credit card required.
+                    No credit card required.
                   </p>
-                  <p className="mt-1 text-center text-xs font-semibold text-amber-800">Only 2 lesson trials in FREE 24 hour period</p>
+                  <p className="mt-1 text-center text-xs font-semibold text-amber-800">Use them whenever you like. There is no time limit.</p>
                 </>
               )}
             </div>

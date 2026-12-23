@@ -152,7 +152,7 @@ export default function Home() {
               </div>
               <p className="mt-3 flex items-center gap-1.5 text-xs text-gray-500">
                 <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-green-50 text-xs text-green-600 font-bold">✓</span>
-                Try two personalised lessons in 24 hours. No credit card required.
+                Try 2 personalised lessons free. No credit card required.
               </p>
             </div>
             <div className="relative animate-fade-in">
@@ -486,12 +486,12 @@ export default function Home() {
             <div className="mx-auto max-w-2xl text-center">
               <span className="text-xs font-semibold uppercase tracking-widest text-primary">Pricing</span>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Simple, Transparent Pricing</h2>
-              <p className="mt-2 text-base text-gray-600">Try free for 24 hours. Upgrade when you&apos;re ready. No hidden fees, no credit card required.</p>
+              <p className="mt-2 text-base text-gray-600">Try 2 lessons free. Upgrade when you&apos;re ready. No hidden fees, no credit card required.</p>
             </div>
           </FadeInSection>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { name: "24 Hour Trial", price: "£0", period: "24 hours free", popular: false, features: ["2 personalised lessons", "Voice narration", "Basic progress tracking"], href: "/sign-up", cta: "Start Free Trial" },
+              { name: "Free Trial", price: "£0", period: "2 lessons", popular: false, features: ["2 personalised lessons", "Voice narration", "Basic progress tracking"], href: "/sign-up", cta: "Start Free Trial" },
               { name: "Premium", price: "£9.99", period: "per month", popular: true, features: ["Unlimited lessons", "Voice narration", "Full progress reports", "1 child"], href: "/sign-up?plan=premium", cta: "Choose Premium" },
               { name: "Family", price: "£19.99", period: "per month", popular: false, features: ["Everything in Premium", "Up to 4 children", "Shared dashboard", "Priority support"], href: "/sign-up?plan=family", cta: "Choose Family" },
             ].map((plan) => (
@@ -530,7 +530,7 @@ export default function Home() {
         <section className="relative overflow-hidden bg-gradient-to-r from-primary to-secondary py-10">
           <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-white sm:text-3xl">Start your child&apos;s personalised learning journey today</h2>
-            <p className="mx-auto mt-2 max-w-2xl text-base text-white/80">Give your child the confidence to succeed. Try free for 24 hours — no credit card required.</p>
+            <p className="mx-auto mt-2 max-w-2xl text-base text-white/80">Give your child the confidence to succeed. Try 2 lessons free — no credit card required.</p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-primary shadow-lg hover:bg-gray-100 hover:shadow-xl transition-all hover:-translate-y-0.5">
                 Give Your Child The Confidence To Succeed <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -554,7 +554,7 @@ export default function Home() {
               <p className="mt-1 text-xs text-gray-500 leading-relaxed max-w-xs">
                 Helping children thrive through personalised learning. Curriculum-aligned support for KS1, KS2 and SEND learners.
               </p>
-              <p className="mt-1 text-xs text-gray-400">A PAD-CIC initiative, operated by AiConsultancy.org.uk (Grimsby)</p>
+              <p className="mt-1 text-xs text-gray-400">KokoLearn is a brand of AiConsultancy.org.uk (Grimsby)</p>
             </div>
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-primary">Product</h4>

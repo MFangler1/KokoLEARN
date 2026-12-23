@@ -146,14 +146,14 @@ export default function FAQPage() {
                 <div className="rounded-xl border border-primary-100/30 p-4">
                   <h3 className="font-semibold text-gray-900">How much does KokoLearn cost?</h3>
                   <p className="mt-1">
-                    We offer three plans: a free 24-hour trial to get started, a monthly Premium plan for one child, and a Family plan for up to 4 children. See our <Link href="/#pricing" className="text-secondary hover:underline">pricing section</Link> for current prices.
+                    We offer three plans: a free trial with 2 lessons, a monthly Premium plan for one child, and a Family plan for up to 4 children. See our <Link href="/#pricing" className="text-secondary hover:underline">pricing section</Link> for current prices.
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-primary-100/30 p-4">
                   <h3 className="font-semibold text-gray-900">Is there a free trial?</h3>
                   <p className="mt-1">
-                    Yes. New users get a 24-hour free trial with 2 personalised lessons for 1 child. No payment details are required to start.
+                    Yes. New users get 2 free personalised lessons for 1 child. There is no time limit. No payment details are required to start.
                   </p>
                 </div>
 
