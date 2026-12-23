@@ -6,7 +6,7 @@ import HomeButton from "@/app/components/HomeButton";
 export const metadata = {
   alternates: { canonical: "/legal/cookies" },
   title: "Cookies Policy — KokoLearn.org",
-  description: "How KokoLearn.org uses cookies and similar tracking technologies.",
+  description: "How KokoLearn.org uses essential cookies and browser storage.",
 };
 
 export default function CookiesPage() {
@@ -29,7 +29,7 @@ export default function CookiesPage() {
       <main className="mx-auto w-full max-w-3xl px-4 pt-24 pb-10 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-primary-100/30 bg-white p-8 shadow-sm sm:p-12">
           <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Cookies Policy</h1>
-          <p className="mt-2 text-sm text-gray-500">Last updated: May 2026</p>
+          <p className="mt-2 text-sm text-gray-500">Last updated: December 2026</p>
 
           <div className="mt-8 space-y-8 text-sm leading-relaxed text-gray-700">
 
@@ -46,66 +46,41 @@ export default function CookiesPage() {
             <section>
               <h2 className="text-xl font-semibold text-gray-900">2. How We Use Cookies</h2>
               <p className="mt-2">
-                We use cookies for the following purposes:
-              </p>
-
-              <h3 className="mt-4 font-semibold text-gray-900">Essential / Strictly Necessary Cookies</h3>
-              <p className="mt-1">
-                These cookies are required for the platform to function. They enable core features such as secure login, session management, and account authentication. Without these cookies, the service cannot operate properly.
-              </p>
-              <ul className="mt-1 list-disc pl-6 space-y-1 text-xs text-gray-500">
-                <li>Session cookies — keep you logged in during your visit</li>
-                <li>Security cookies — help detect and prevent fraudulent activity</li>
-                <li>CSRF tokens — protect against cross-site request forgery</li>
-              </ul>
-
-              <h3 className="mt-4 font-semibold text-gray-900">Functional / Preference Cookies</h3>
-              <p className="mt-1">
-                These cookies remember your choices, such as your preferred language or child profile settings, to provide a more personalised experience.
-              </p>
-
-              <h3 className="mt-4 font-semibold text-gray-900">Analytics Cookies</h3>
-              <p className="mt-1">
-                We use analytics cookies to understand how visitors interact with KokoLearn.org. This helps us improve our platform, content, and user experience. All analytics data is anonymised and aggregated.
-              </p>
-
-              <h3 className="mt-4 font-semibold text-gray-900">Marketing Cookies</h3>
-              <p className="mt-1">
-                We do <strong>not</strong> serve advertising to children. Limited marketing cookies may be used for our own promotional purposes (e.g., measuring the effectiveness of our marketing campaigns) — these apply only to the parent-facing sections of our site.
+                We only use cookies and browser storage to run the service: signing you in, keeping your account secure and remembering choices you make. We do <strong>not</strong> use analytics, advertising or marketing cookies.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-gray-900">3. Types of Cookies We Use</h2>
+              <h2 className="text-xl font-semibold text-gray-900">3. What We Store</h2>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-left text-sm border-collapse">
                   <thead>
                     <tr className="border-b border-primary-200">
-                      <th className="py-2 pr-4 font-semibold text-gray-900">Cookie Type</th>
-                      <th className="py-2 pr-4 font-semibold text-gray-900">Purpose</th>
-                      <th className="py-2 font-semibold text-gray-900">Duration</th>
+                      <th className="py-2 pr-4 font-semibold text-gray-900">What</th>
+                      <th className="py-2 pr-4 font-semibold text-gray-900">Why</th>
+                      <th className="py-2 font-semibold text-gray-900">How long</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-primary-100">
                     <tr>
-                      <td className="py-2 pr-4">Session</td>
-                      <td className="py-2 pr-4">Maintain login session</td>
-                      <td className="py-2">Session</td>
+                      <td className="py-2 pr-4">Sign-in cookie</td>
+                      <td className="py-2 pr-4">Keeps you signed in securely</td>
+                      <td className="py-2">Until you sign out or your session expires</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4">CSRF Token</td>
-                      <td className="py-2 pr-4">Security against request forgery</td>
-                      <td className="py-2">Session</td>
+                      <td className="py-2 pr-4">Child profiles (browser storage)</td>
+                      <td className="py-2 pr-4">Keeps a copy of the names, ages and interests you enter, so your dashboard can show them</td>
+                      <td className="py-2">Until you clear your browser data</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4">Preferences</td>
-                      <td className="py-2 pr-4">Remember language &amp; settings</td>
-                      <td className="py-2">1 year</td>
+                      <td className="py-2 pr-4">Sign-in preference (browser storage)</td>
+                      <td className="py-2 pr-4">Remembers which page to open after you sign in, if you ask us to</td>
+                      <td className="py-2">Until you clear your browser data</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4">Analytics</td>
-                      <td className="py-2 pr-4">Usage insights (anonymised)</td>
-                      <td className="py-2">Up to 2 years</td>
+                      <td className="py-2 pr-4">Feedback prompt (browser storage)</td>
+                      <td className="py-2 pr-4">Remembers that you chose &ldquo;Maybe later&rdquo;</td>
+                      <td className="py-2">Until you close the tab</td>
                     </tr>
                   </tbody>
                 </table>
@@ -113,48 +88,28 @@ export default function CookiesPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-gray-900">4. Third-Party Cookies</h2>
-              <p className="mt-2">
-                We use a limited number of trusted third-party services that may set their own cookies:
-              </p>
+              <h2 className="text-xl font-semibold text-gray-900">4. Other Services</h2>
               <ul className="mt-2 list-disc pl-6 space-y-1">
-                <li><strong>Payment processor</strong> — for secure payment processing (set only during checkout)</li>
-                <li><strong>Analytics provider</strong> — for anonymous usage statistics</li>
-                <li><strong>Cloud infrastructure</strong> — for reliable content delivery</li>
+                <li><strong>Cloudflare</strong> hosts our site and runs the check that tells people from bots on our forms. It may set security cookies.</li>
+                <li><strong>Stripe</strong> takes payments on its own page. It sets its own cookies there, under its own policy.</li>
               </ul>
-              <p className="mt-2">
-                These third parties have their own privacy and cookie policies. We do not allow third-party advertising cookies on our platform.
-              </p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-gray-900">5. Your Choices</h2>
               <p className="mt-2">
-                When you first visit KokoLearn.org, you will see a cookie consent banner that allows you to accept or decline non-essential cookies.
+                We don&apos;t show a cookie banner because we don&apos;t use optional cookies. If that changes, we will ask for your consent first.
               </p>
               <p className="mt-2">
-                You can also manage cookies through your browser settings:
-              </p>
-              <ul className="mt-2 list-disc pl-6 space-y-1">
-                <li>Most browsers allow you to block or delete cookies</li>
-                <li>You can set your browser to alert you before accepting cookies</li>
-                <li>Blocking essential cookies may prevent KokoLearn.org from functioning properly</li>
-              </ul>
-              <p className="mt-2 text-xs text-gray-500">
-                For more information on managing cookies, visit <a href="https://www.aboutcookies.org" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">aboutcookies.org</a>.
+                You can block or delete cookies in your browser settings, but you won&apos;t be able to sign in without the sign-in cookie. For help, visit <a href="https://www.aboutcookies.org" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">aboutcookies.org</a>.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-gray-900">6. Children &amp; Cookies</h2>
               <p className="mt-2">
-                KokoLearn.org is designed for children&apos;s education. We take extra care with cookies on child-facing parts of the platform:
+                The same rule applies when a child is learning: no analytics, advertising or tracking cookies.
               </p>
-              <ul className="mt-2 list-disc pl-6 space-y-1">
-                <li>Only strictly necessary cookies are used in the children&apos;s learning environment</li>
-                <li>No tracking, advertising, or analytics cookies are placed on child profiles</li>
-                <li>Parents have full control over their child&apos;s experience</li>
-              </ul>
             </section>
 
             <section>
