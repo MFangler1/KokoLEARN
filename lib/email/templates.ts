@@ -223,15 +223,33 @@ export function feedbackRequestEmail(params: { name?: string; unsubscribeUrl?: s
     subject: "How did your child get on with KokoLearn.org?",
     html: wrapper(
       `
-      ${h1("We would value your thoughts")}
-      ${p(`${first ? `${first}, you` : "You"} tried ${brand} a few days ago. We would genuinely like to know how it went — what worked, what did not, and whether anything got in the way.`)}
-      ${p("Just reply to this email with a sentence or two. Every reply is read by a person, and it directly shapes what we build next.")}
-      ${button("mailto:support@kokolearn.org?subject=My%20KokoLearn.org%20feedback", "Reply with your feedback")}
-      ${p("Thank you — it genuinely helps.", true)}
+      ${h1("Two minutes, and it shapes what we build next")}
+      ${p(`${first ? `${first}, you` : "You"} tried ${brand} a few days ago. We would genuinely like to know how it went: what worked, what did not, and whether anything got in the way.`)}
+      ${p("It is ten short questions, mostly tick boxes, including whether the site and the lesson builder worked for you. If it did not work for you, that is the most useful answer we can get, so please say so.")}
+      ${button(`${siteUrl}/feedback`, "Tell us how it went")}
+      ${p("Every answer is read by a person, and it directly shapes what we build next.", true)}
       ${unsubscribeNote(params.unsubscribeUrl)}
       `,
       "How did it go?",
-      { preheader: "A sentence or two is all we need — every reply is read." }
+      { preheader: "Ten short questions. If it did not work, that is the answer we most need." }
+    ),
+  };
+}
+
+/** Sent to a parent who completes the feedback form. */
+export function feedbackThankYouEmail(): { subject: string; html: string } {
+  return {
+    subject: "Thank you for your KokoLearn.org feedback",
+    html: wrapper(
+      `
+      ${h1("Thank you for your feedback")}
+      ${p("Thank you for taking the time to tell us how the trial went. A person reads every reply, and it goes straight into what we fix next.")}
+      ${p("If you would like a reply, just answer this email and it comes to us directly.")}
+      ${p("Your child's progress is saved whenever you want to come back.", true)}
+      ${button(siteUrl, "Back to KokoLearn.org")}
+      `,
+      "Thank you",
+      { preheader: "A person reads every reply, and it shapes what we fix next." }
     ),
   };
 }

@@ -106,6 +106,51 @@ export const emailOptouts = sqliteTable("email_optouts", {
   createdAt: integer("created_at").notNull(),
 });
 
+// ── Staff and demo access codes ──
+export const accessCodes = sqliteTable("access_codes", {
+  id: text("id").primaryKey(),
+  role: text("role").notNull(),
+  label: text("label").notNull().default(""),
+  codeHash: text("code_hash").notNull().unique(),
+  expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+  maxUses: integer("max_uses").notNull().default(1),
+  uses: integer("uses").notNull().default(0),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+  createdBy: text("created_by").notNull().default("admin"),
+  revokedAt: integer("revoked_at", { mode: "timestamp_ms" }),
+  lastUsedAt: integer("last_used_at", { mode: "timestamp_ms" }),
+});
+
+export const staffReports = sqliteTable("staff_reports", {
+  id: text("id").primaryKey(),
+  portalLabel: text("portal_label").notNull().default(""),
+  area: text("area").notNull(),
+  severity: text("severity").notNull().default("normal"),
+  title: text("title").notNull(),
+  details: text("details").notNull(),
+  pageUrl: text("page_url"),
+  status: text("status").notNull().default("open"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+});
+
+// ── Trial feedback form ──
+export const feedbackResponses = sqliteTable("feedback_responses", {
+  id: text("id").primaryKey(),
+  email: text("email").notNull(),
+  name: text("name"),
+  siteEasy: text("site_easy"),
+  lessonEasy: text("lesson_easy"),
+  technical: text("technical"),
+  device: text("device"),
+  childLesson: text("child_lesson"),
+  childOpinion: text("child_opinion"),
+  recommend: text("recommend"),
+  workedWell: text("worked_well"),
+  fixFirst: text("fix_first"),
+  createdAt: integer("created_at").notNull(),
+  source: text("source"),
+});
+
 // Combine all schemas for exports
 export const schema = {
   reportAddons,
@@ -113,6 +158,9 @@ export const schema = {
   organisationEnquiries,
   emailSequence,
   emailOptouts,
+  accessCodes,
+  staffReports,
+  feedbackResponses,
   ...authSchema,
   subscriptions,
   achievements,
