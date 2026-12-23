@@ -139,7 +139,8 @@ test("Parent signs up, saves a lesson and upgrades in Stripe sandbox", async ({ 
   await test.step("Stripe success grants access that survives signing back in", async () => {
     await openSandboxCheckout();
     await pay("4242424242424242");
-    await expect(page).toHaveURL(`${origin}/dashboard?checkout=success`);
+    await expect(page).toHaveURL(/\/subscribe\/done\?session_id=cs_test_/);
+    await expect(page.getByRole("heading", { name: /plan is ready/ })).toBeVisible({ timeout: 20_000 });
     await expectPaidAccess(page, origin, true);
     await page.getByRole("button", { name: /Sign Out/ }).first().click();
     await page.goto(`${origin}/sign-in`);

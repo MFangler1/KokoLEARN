@@ -4,6 +4,7 @@
 import { NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe/server";
 import { checkoutMayGrant, stripeMode } from "@/lib/stripe/checkout-config";
+import { grantPlan } from "@/lib/stripe/grant-plan";
 import { getDb } from "@/lib/db";
 import { subscriptions, reportAddons } from "@/lib/db/schema";
 import { and, eq } from "drizzle-orm";
@@ -151,41 +152,7 @@ export async function POST(req: Request) {
             console.log(`✅ Extended Questions add-on activated for user ${userId}`);
           } else {
             const plan = session.metadata?.plan || "premium";
-            if (existing) {
-              await db
-                .update(subscriptions)
-                .set({
-                  plan,
-                  status: "active",
-                  stripeSubscriptionId:
-                    typeof session.subscription === "string"
-                      ? session.subscription
-                      : existing.stripeSubscriptionId,
-                  stripeCustomerId:
-                    typeof session.customer === "string"
-                      ? session.customer
-                      : existing.stripeCustomerId,
-                  updatedAt: now,
-                })
-                .where(eq(subscriptions.userId, userId));
-            } else {
-              await db.insert(subscriptions).values({
-                id: crypto.randomUUID(),
-                userId,
-                plan,
-                status: "active",
-                stripeSubscriptionId:
-                  typeof session.subscription === "string"
-                    ? session.subscription
-                    : null,
-                stripeCustomerId:
-                  typeof session.customer === "string"
-                    ? session.customer
-                    : null,
-                createdAt: now,
-                updatedAt: now,
-              });
-            }
+            await grantPlan(db, userId, plan, session);
             console.log(`✅ Subscription activated for user ${userId}: ${plan}`);
           }
         } catch (err) {

@@ -108,7 +108,7 @@ export async function POST(req: Request) {
         user_id: session.user.id,
         plan,
       },
-      success_url: `${siteUrl}/dashboard?checkout=success`,
+      success_url: `${siteUrl}/subscribe/done?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/pricing`,
     });
 
