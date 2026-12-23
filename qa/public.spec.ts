@@ -20,19 +20,22 @@ for (const path of pages) {
   });
 }
 
-test("Demo route has the expected access behaviour", async ({ page }) => {
-  const response = await page.goto(new URL("/demo", origin).href);
-  expect(response?.ok()).toBe(true);
-  if (process.env.QA_TEST_CANDIDATE === "true") {
-    await expect(page).toHaveURL(/\/demo(?:[?#]|$)/);
-    await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
-  } else {
+for (const path of ["/demo", "/staff"]) {
+  test(`${path} asks for an access code`, async ({ page }) => {
+    const response = await page.goto(new URL(path, origin).href);
+    expect(response?.ok()).toBe(true);
     const destination = new URL(page.url());
     expect(destination.origin).toBe(new URL(origin).origin);
     expect(destination.pathname).toBe("/access");
-    expect(destination.searchParams.get("next")).toBe("/demo");
+    expect(destination.searchParams.get("next")).toBe(path);
     await expect(page.getByRole("heading", { name: "Access code" })).toBeVisible();
-  }
+  });
+}
+
+test("Feedback form loads and asks for missing answers", async ({ page }) => {
+  await page.goto(new URL("/feedback", origin).href);
+  await page.getByRole("button", { name: "Send my feedback" }).click();
+  await expect(page.getByText("Please answer: Was our website easy to understand?")).toBeVisible();
 });
 
 test("Trial link opens signup with required parent fields", async ({ page }) => {
@@ -44,7 +47,7 @@ test("Trial link opens signup with required parent fields", async ({ page }) => 
   }
 });
 
-for (const path of ["/", "/sign-up"]) {
+for (const path of ["/", "/sign-up", "/access", "/feedback"]) {
   test(`Automated accessibility: ${path}`, async ({ page }, info) => {
     await page.goto(new URL(path, origin).href);
     const { violations } = await new AxeBuilder({ page })

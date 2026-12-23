@@ -6,7 +6,7 @@ import { getDb } from "@/lib/db";
 import { subscriptions, reportAddons } from "@/lib/db/schema";
 import { eq, and } from "drizzle-orm";
 
-const BUILT_IN_ADMINS = ["mark.fenty+admin@gmail.com"];
+const BUILT_IN_ADMINS = ["mark.fenty@gmail.com", "mark.fenty+admin@gmail.com"];
 // Client-facing demo logins: every feature is unlocked, but they never reach
 // the admin screens (see app/admin/page.tsx, which only ever reads the admin
 // list). Kept separate from ADMIN_EMAILS so a demo login can be handed out.

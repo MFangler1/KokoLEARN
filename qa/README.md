@@ -21,7 +21,7 @@ The staging scenario covers signup and verification, child profile persistence, 
 
 Copy the workflow and Playwright configuration. Replace the public route inventory and project-specific journey with the new site's roles, pages and pass criteria. Use a unique test account per run, capture the build or deployment under test, and keep paid flows on a test environment. Use the Actions evidence in the weekly launch review.
 
-The deployed public check expects the currently advertised demo-code gate. The pull-request check separately verifies that the demo page renders from the repository. Verify the live deployment source and its access configuration before promoting the demo or deploying a replacement.
+The demo and the staff area need an access code, both live and from the repository. An admin creates codes at `/admin/access`. A new database needs `drizzle/0006_portal_and_feedback.sql` first.
 
 ### Staging setup on the Mac
 

@@ -68,6 +68,11 @@ export default function CookiesPage() {
                       <td className="py-2">Until you sign out or your session expires</td>
                     </tr>
                     <tr>
+                      <td className="py-2 pr-4">Access code cookie</td>
+                      <td className="py-2 pr-4">Opens the demo or staff area after you enter an access code</td>
+                      <td className="py-2">Up to 12 hours</td>
+                    </tr>
+                    <tr>
                       <td className="py-2 pr-4">Child profiles (browser storage)</td>
                       <td className="py-2 pr-4">Keeps a copy of the names, ages and interests you enter, so your dashboard can show them</td>
                       <td className="py-2">Until you clear your browser data</td>

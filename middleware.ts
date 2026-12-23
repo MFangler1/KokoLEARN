@@ -1,5 +1,6 @@
 import { type NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { PORTAL_COOKIE, portalAllows, verifyPortal } from "@/lib/portal/token";
 import { parsePlan, safeInternalPath, subscribePath } from "@/lib/plans";
 
 // Better Auth session cookie name(s)
@@ -12,7 +13,7 @@ function hasSessionCookie(request: NextRequest): boolean {
   return cookies.includes(SESSION_COOKIE) || cookies.includes(SESSION_COOKIE_FALLBACK);
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const protectedPaths = ["/dashboard", "/onboarding", "/lessons", "/subscribe"];
@@ -43,6 +44,18 @@ export function middleware(request: NextRequest) {
     }
   }
 
+  // The staff area and the demo need a pass from /access.
+  if (["/staff", "/demo"].some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+    const pass = await verifyPortal(request.cookies.get(PORTAL_COOKIE)?.value);
+    if (!portalAllows(pass, pathname)) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/access";
+      url.search = "";
+      url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
+  }
+
   return NextResponse.next();
 }
 
@@ -52,6 +65,10 @@ export const config = {
     "/onboarding/:path*",
     "/lessons/:path*",
     "/subscribe",
+    "/staff",
+    "/staff/:path*",
+    "/demo",
+    "/demo/:path*",
     "/sign-in",
     "/sign-up",
   ],
