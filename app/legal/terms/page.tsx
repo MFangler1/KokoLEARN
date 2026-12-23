@@ -29,7 +29,7 @@ export default function TermsPage() {
       <main className="mx-auto w-full max-w-3xl px-4 pt-24 pb-10 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-primary-100/30 bg-white p-8 shadow-sm sm:p-12">
           <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Terms &amp; Conditions</h1>
-          <p className="mt-2 text-sm text-gray-500">Last updated: May 2026</p>
+          <p className="mt-2 text-sm text-gray-500">Last updated: December 2026</p>
 
           <div className="mt-8 space-y-8 text-sm leading-relaxed text-gray-700">
 
@@ -89,9 +89,9 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-gray-900">7. Payments &amp; Lifetime Access</h2>
+              <h2 className="text-xl font-semibold text-gray-900">7. Payments</h2>
               <ul className="mt-2 list-disc pl-6 space-y-1">
-                <li>KokoLearn.org offers various subscription plans and a one-time lifetime access option at the stated price</li>
+                <li>KokoLearn.org offers monthly subscription plans at the prices shown on our <Link href="/pricing" className="text-secondary hover:underline">pricing page</Link>. They renew automatically until cancelled</li>
                 <li>Payment is processed securely through our payment partner</li>
                 <li>A free trial is available for new users (limited per IP address)</li>
                 <li>Refunds are subject to our <Link href="/legal/refund" className="text-secondary hover:underline">Refund Policy</Link></li>

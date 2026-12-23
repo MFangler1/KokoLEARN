@@ -554,7 +554,7 @@ export default function Home() {
               <p className="mt-1 text-xs text-gray-500 leading-relaxed max-w-xs">
                 Helping children thrive through personalised learning. Curriculum-aligned support for KS1, KS2 and SEND learners.
               </p>
-              <p className="mt-1 text-xs text-gray-400">Operated by PAD-CIC and AiConsultancy.org.uk</p>
+              <p className="mt-1 text-xs text-gray-400">A PAD-CIC initiative, operated by AiConsultancy.org.uk (Grimsby)</p>
             </div>
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-primary">Product</h4>
@@ -595,7 +595,7 @@ export default function Home() {
           </div>
           <div className="mt-4 border-t border-primary-100/50 pt-3 text-center">
             <div className="flex flex-wrap items-center justify-center gap-1 text-2xs text-gray-400">
-              <span>&copy; {new Date().getFullYear()} KokoLearn.org. A PAD-CIC initiative. Operated by AiConsultancy.org.uk (Grimsby).</span>
+              <span>&copy; {new Date().getFullYear()} KokoLearn.org</span>
               <Link href="/admin" className="text-2xs text-gray-400 hover:text-primary transition-colors ml-2 underline">Admin</Link>
             </div>
           </div>

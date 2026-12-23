@@ -29,7 +29,7 @@ export default function RefundPage() {
       <main className="mx-auto w-full max-w-3xl px-4 pt-24 pb-10 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-primary-100/30 bg-white p-8 shadow-sm sm:p-12">
           <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Refund &amp; Cancellation Policy</h1>
-          <p className="mt-2 text-sm text-gray-500">Last updated: May 2026</p>
+          <p className="mt-2 text-sm text-gray-500">Last updated: December 2026</p>
 
           <div className="mt-8 space-y-8 text-sm leading-relaxed text-gray-700">
 
