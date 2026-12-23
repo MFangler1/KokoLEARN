@@ -66,7 +66,8 @@ function PaymentDone() {
             <h1 className="text-2xl font-bold text-gray-900">We couldn&apos;t confirm your payment yet</h1>
             <p className="mt-2 text-sm text-gray-600">
               Please don&apos;t pay again. Refresh this page in a few minutes, or email{" "}
-              <a href="mailto:support@kokolearn.org" className="underline">support@kokolearn.org</a> and we&apos;ll check it for you.
+              <a href="mailto:support@kokolearn.org" className="underline">support@kokolearn.org</a>{" "}
+              and we&apos;ll check it for you.
             </p>
           </>
         )}
