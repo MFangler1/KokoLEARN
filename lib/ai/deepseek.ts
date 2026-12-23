@@ -1,5 +1,6 @@
 // All DeepSeek calls go through here, so the model name is set in one place.
-// "deepseek-chat" was retired by DeepSeek on 24 July 2026.
+// "deepseek-chat" is an old name that DeepSeek said it would switch off in July
+// 2026. It still answered on 23 December 2026, but may stop at any time.
 export const DEEPSEEK_MODEL = "deepseek-flash";
 
 export interface ChatMessage {
