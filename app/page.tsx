@@ -332,28 +332,8 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-              <div className="relative">
-                <div className="rounded-2xl bg-white p-6 shadow-lg border border-primary-100/20">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary to-secondary text-white text-lg font-bold">⭐</div>
-                    <div>
-                      <p className="text-sm font-semibold text-gray-900">What children say</p>
-                      <p className="text-xs text-gray-500">Real feedback from young learners</p>
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                    {[
-                      { quote: "I like that it doesn't tell me I'm wrong. It just helps me try again.", age: "Age 8" },
-                      { quote: "Mum says I actually ask to do learning now. I like the stars!", age: "Age 7" },
-                      { quote: "The dinosaur maths is my favourite. I learned times tables without noticing.", age: "Age 9" },
-                    ].map((t) => (
-                      <div key={t.quote} className="rounded-lg bg-primary-50/50 p-3">
-                        <p className="text-sm text-gray-700">&ldquo;{t.quote}&rdquo;</p>
-                        <p className="text-xs text-gray-400 mt-1">— {t.age}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+              <div className="relative flex justify-center">
+                <Image src="/images/presenter-001.webp" alt="" width={320} height={320} className="object-contain drop-shadow-lg" />
               </div>
             </div>
           </div>
@@ -538,41 +518,6 @@ export default function Home() {
                   <Link href={plan.href} className={`mt-4 block rounded-xl px-5 py-2.5 text-center text-sm font-semibold transition-all ${plan.popular ? "bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/25 hover:shadow-xl" : "border border-primary text-primary hover:bg-primary-50"}`}>
                     {plan.cta}
                   </Link>
-                </div>
-              </FadeInSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── TESTIMONIALS ── */}
-      <section className="bg-primary-50/20 py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInSection>
-            <div className="mx-auto max-w-2xl text-center">
-              <span className="text-xs font-semibold uppercase tracking-widest text-accent">Testimonials</span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">What Parents Say</h2>
-            </div>
-          </FadeInSection>
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
-            {[
-              { quote: "My son loves dinosaurs and used to hate maths. KokoLearn turned it into a Jurassic adventure — now he asks to do maths!", name: "Sarah", role: "Parent of 7-year-old" },
-              { quote: "The voice narration is a game-changer for my dyslexic daughter. She can finally learn independently without frustration.", name: "James", role: "Parent of 9-year-old" },
-              { quote: "We have four kids and one account. The individual learning paths mean everyone gets what they need, when they need it.", name: "Priya", role: "Parent of 4 children" },
-            ].map((t) => (
-              <FadeInSection key={t.name}>
-                <div className="rounded-2xl bg-white p-4 shadow-sm hover:shadow-lg transition-all duration-300 border border-primary-100/20">
-                  <div className="flex gap-1 mb-2">{[...Array(5)].map((_, j) => <Star key={j} className="h-3 w-3 fill-yellow-400 text-yellow-400" />)}</div>
-                  <p className="text-sm text-gray-600 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-                  <div className="mt-3 flex items-center gap-2">
-                    <div className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-primary-200">
-                      <Image src={`/images/avatar-${t.name.toLowerCase()}.jpg`} alt={t.name} width={36} height={36} className="object-cover rounded-full" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-gray-900">{t.name}</p>
-                      <p className="text-xs text-gray-500">{t.role}</p>
-                    </div>
-                  </div>
                 </div>
               </FadeInSection>
             ))}

@@ -180,31 +180,3 @@ export const industryRssFeeds = [
   { name: "EdTech Hub", url: "https://edtechhub.org", desc: "Evidence-based EdTech research" },
   { name: "Schools Week", url: "https://schoolsweek.co.uk", desc: "UK education news & investigations" },
 ];
-
-// ── Testimonials (moderated feedback) ──
-export const testimonials = [
-  {
-    name: "Sarah M.",
-    role: "Parent of 7-year-old, Manchester",
-    date: "2026-05-22",
-    rating: 5,
-    text: "My son used to hate maths. Now he asks to do it — because every lesson involves dinosaurs. I can't recommend KokoLearn enough.",
-    approved: true,
-  },
-  {
-    name: "James P.",
-    role: "Parent of 9-year-old, Bristol",
-    date: "2026-05-18",
-    rating: 5,
-    text: "The voice narration feature has been a game-changer for my dyslexic daughter. She can finally learn independently without the frustration of reading dense text.",
-    approved: true,
-  },
-  {
-    name: "Mrs. Thompson",
-    role: "Year 4 Teacher, Leeds",
-    date: "2026-05-10",
-    rating: 4,
-    text: "We've been trialling KokoLearn with our lower-ability group and the results are promising. Children who normally disengage are choosing to do extra sessions. The curriculum mapping makes it easy to track against targets.",
-    approved: true,
-  },
-];

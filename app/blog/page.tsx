@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Tag, Rss, MessageSquare, Star, ExternalLink } from "lucide-react";
-import { blogPosts, industryRssFeeds, testimonials } from "./data";
+import { ArrowRight, Clock, Tag, Rss, MessageSquare, ExternalLink } from "lucide-react";
+import { blogPosts, industryRssFeeds } from "./data";
 import NewsletterSignup from "../components/NewsletterSignup";
 import BackButton from "../components/BackButton";
 import HomeButton from "../components/HomeButton";
@@ -82,36 +82,10 @@ export default function BlogPage() {
               </div>
             </section>
 
-            {/* ── Testimonials ── */}
+            {/* ── Feedback ── */}
             <section>
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                  <MessageSquare className="h-5 w-5 text-primary" />
-                  What Parents & Teachers Say
-                </h2>
-                <span className="text-xs text-gray-400 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Moderated
-                </span>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-3">
-                {testimonials.map((t) => (
-                  <div key={t.name} className="rounded-xl border border-primary-100/20 bg-white p-5 shadow-sm">
-                    <div className="flex gap-0.5 mb-2">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className={`h-3.5 w-3.5 ${i < t.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-200"}`} />
-                      ))}
-                    </div>
-                    <p className="text-sm text-gray-600 leading-relaxed">&ldquo;{t.text}&rdquo;</p>
-                    <div className="mt-3 pt-3 border-t border-gray-50">
-                      <p className="text-sm font-semibold text-gray-900">{t.name}</p>
-                      <p className="text-xs text-gray-400">{t.role} · {new Date(t.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
               {/* Leave feedback CTA */}
-              <div className="mt-6 rounded-xl border-2 border-dashed border-primary/20 bg-primary-50/20 p-5 text-center">
+              <div className="rounded-xl border-2 border-dashed border-primary/20 bg-primary-50/20 p-5 text-center">
                 <p className="text-sm font-semibold text-gray-700">Have a KokoLearn experience to share?</p>
                 <p className="text-xs text-gray-500 mt-0.5">We&apos;d love to hear it. All feedback is reviewed before publishing.</p>
                 <Link href="mailto:Support@AiConsultancy.org.uk?subject=KokoLearn%20Feedback" className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white border border-primary/30 px-4 py-2 text-sm font-medium text-primary hover:bg-primary-50 transition-all">
