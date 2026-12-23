@@ -287,8 +287,8 @@ export default function Home() {
                 { icon: <Clock className="h-6 w-6 text-primary" />, title: "Learn anytime", desc: "Fit learning around your family schedule — mornings, evenings, or weekends." },
                 { icon: <Sun className="h-6 w-6 text-secondary" />, title: "Reduce homework stress", desc: "Turn frustrating homework battles into enjoyable learning moments." },
                 { icon: <BarChart3 className="h-6 w-6 text-emerald-600" />, title: "Track progress", desc: "See exactly how your child is progressing across every subject." },
-                { icon: <HomeIco className="h-6 w-6 text-purple-600" />, title: "Support learning at home", desc: "Feel confident helping your child, even if you&apos;re not a teacher." },
-                { icon: <Award className="h-6 w-6 text-primary" />, title: "Build confidence", desc: "Celebrate achievements and watch your child&apos;s self-belief grow." },
+                { icon: <HomeIco className="h-6 w-6 text-purple-600" />, title: "Support learning at home", desc: "Feel confident helping your child, even if you're not a teacher." },
+                { icon: <Award className="h-6 w-6 text-primary" />, title: "Build confidence", desc: "Celebrate achievements and watch your child's self-belief grow." },
                 { icon: <RefreshCw className="h-6 w-6 text-secondary" />, title: "Flexible around schedules", desc: "No fixed class times. Pause, rewind, and revisit whenever you need." },
                 { icon: <Users className="h-6 w-6 text-emerald-600" />, title: "Personalised for each child", desc: "Each child gets their own learning path, even on one account." },
                 { icon: <Heart className="h-6 w-6 text-purple-600" />, title: "Peace of mind", desc: "Safe, ad-free, and parent-controlled. No surprises." },
@@ -572,7 +572,7 @@ export default function Home() {
               <ul className="mt-2 space-y-1.5 text-xs">
                 <li><Link href="/blog" className="text-gray-600 hover:text-primary transition-colors inline-block py-3">Blog</Link></li>
                 <li><Link href="/legal/faq" className="text-gray-600 hover:text-primary transition-colors inline-block py-3">FAQ</Link></li>
-                <li><a href="mailto:Support@AiConsultancy.org.uk?subject=KokoLearn%20Enquiry" className="text-gray-600 hover:text-primary transition-colors inline-block py-3">Contact</a></li>
+                <li><a href="mailto:support@kokolearn.org?subject=KokoLearn%20Enquiry" className="text-gray-600 hover:text-primary transition-colors inline-block py-3">Contact</a></li>
               </ul>
             </div>
             <div>
@@ -596,7 +596,6 @@ export default function Home() {
           <div className="mt-4 border-t border-primary-100/50 pt-3 text-center">
             <div className="flex flex-wrap items-center justify-center gap-1 text-2xs text-gray-400">
               <span>&copy; {new Date().getFullYear()} KokoLearn.org</span>
-              <Link href="/admin" className="text-2xs text-gray-400 hover:text-primary transition-colors ml-2 underline">Admin</Link>
             </div>
           </div>
         </div>

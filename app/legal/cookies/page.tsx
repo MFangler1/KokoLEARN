@@ -125,7 +125,7 @@ export default function CookiesPage() {
                 If you have any questions about our use of cookies:
               </p>
               <div className="mt-3 rounded-xl bg-primary-50 p-4 text-sm">
-                <p><strong>Email:</strong> <a href="mailto:Support@AiConsultancy.org.uk" className="text-secondary hover:underline">Support@AiConsultancy.org.uk</a></p>
+                <p><strong>Email:</strong> <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a></p>
                 <p className="mt-1"><strong>Company:</strong> AiConsultancy.org.uk (Grimsby)</p>
                 <p className="mt-1"><strong>Founder &amp; CEO:</strong> Mark Fenty</p>
               </div>
@@ -139,7 +139,6 @@ export default function CookiesPage() {
       <footer className="mt-auto border-t border-primary-100/30 bg-primary-50/30 py-8">
         <div className="mx-auto max-w-5xl px-4 text-center text-sm text-gray-500">
           <p>&copy; {new Date().getFullYear()} KokoLearn.org — Built by AiConsultancy.org.uk (Grimsby)</p>
-<div className="mt-4 text-center"><Link href="/admin" className="text-xs text-gray-400 hover:text-primary transition-colors">Admin</Link></div>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-4">
             <Link href="/" className="inline-flex items-center rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-white hover:bg-primary-600 transition-all">Home</Link>
             <Link href="/legal/privacy" className="text-primary hover:underline">Privacy Policy</Link>

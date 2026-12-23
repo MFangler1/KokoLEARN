@@ -88,7 +88,7 @@ export default function BlogPage() {
               <div className="rounded-xl border-2 border-dashed border-primary/20 bg-primary-50/20 p-5 text-center">
                 <p className="text-sm font-semibold text-gray-700">Have a KokoLearn experience to share?</p>
                 <p className="text-xs text-gray-500 mt-0.5">We&apos;d love to hear it. All feedback is reviewed before publishing.</p>
-                <Link href="mailto:Support@AiConsultancy.org.uk?subject=KokoLearn%20Feedback" className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white border border-primary/30 px-4 py-2 text-sm font-medium text-primary hover:bg-primary-50 transition-all">
+                <Link href="mailto:support@kokolearn.org?subject=KokoLearn%20Feedback" className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white border border-primary/30 px-4 py-2 text-sm font-medium text-primary hover:bg-primary-50 transition-all">
                   <MessageSquare className="h-4 w-4" />
                   Share Your Feedback
                 </Link>
@@ -197,7 +197,6 @@ export default function BlogPage() {
           </div>
           <div className="mt-8 border-t border-primary-100/30 pt-6 text-center">
             <p className="text-xs text-gray-400">&copy; {today} KokoLearn.org. A PAD-CIC initiative.</p>
-<div className="mt-4 text-center"><Link href="/admin" className="text-xs text-gray-400 hover:text-primary transition-colors">Admin</Link></div>
           </div>
         </div>
       </footer>

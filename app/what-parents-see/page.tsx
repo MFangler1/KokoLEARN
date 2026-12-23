@@ -358,7 +358,6 @@ export default function WhatParentsSeePage() {
           </div>
           <div className="mt-6 border-t border-primary-100/50 pt-4 text-center text-2xs text-gray-400">
             <span>&copy; {new Date().getFullYear()} KokoLearn.org. A PAD-CIC initiative. Operated by AiConsultancy.org.uk (Grimsby).</span>
-            <Link href="/admin" className="ml-2 inline-block py-3 text-2xs text-gray-400 underline hover:text-primary transition-colors">Admin</Link>
           </div>
         </div>
       </footer>
