@@ -1,6 +1,6 @@
 // ── Report insights ──
 // Every sentence comes from the child's saved lessons. If there isn't enough
-// evidence to say something, nothing is said.
+// evidence yet, the report says what is needed instead of guessing.
 
 import type { ReportData } from "./build-report";
 
@@ -16,7 +16,13 @@ const plural = (count: number, word: string) => `${count} ${word}${count === 1 ?
 
 export function buildInsights(report: ReportData): ReportInsights {
   const { child, stats, subjectProgress, curriculumObjectives, recentLessons, daysSinceLastLesson } = report;
-  if (stats.lessonsCompleted === 0) return { strengths: [], focus: [], nextSteps: [] };
+  if (stats.lessonsCompleted === 0) {
+    return {
+      strengths: [`We'll show what ${child.name} is good at after a few lessons.`],
+      focus: [`We'll show what needs more practice after a few lessons.`],
+      nextSteps: [`Start ${child.name}'s first lesson.`],
+    };
+  }
 
   const strengths: string[] = [];
   const focus: string[] = [];
@@ -53,9 +59,24 @@ export function buildInsights(report: ReportData): ReportInsights {
   if (weak[0]) nextSteps.push(`Try another short ${weak[0].subject} lesson to build confidence.`);
   if (strong[0]) nextSteps.push(`Move on to a new ${strong[0].subject} topic, as this is a strong subject.`);
   if (measured.length === 0) {
-    nextSteps.push("Complete at least two lessons in the same subject to see how it is going.");
+    nextSteps.push(`Do ${MIN_LESSONS} lessons in the same subject so we can show how it is going.`);
   } else if (nextSteps.length === 0) {
     nextSteps.push("Keep going with short lessons across the same subjects.");
+  }
+
+  if (strengths.length === 0) {
+    strengths.push(
+      measured.length === 0
+        ? `It's too early to say. We need ${MIN_LESSONS} lessons in the same subject first.`
+        : `No subject has reached an average of ${STRONG}% yet. Regular short lessons will help.`
+    );
+  }
+  if (focus.length === 0) {
+    focus.push(
+      measured.length === 0
+        ? `It's too early to say. We need ${MIN_LESSONS} lessons in the same subject first.`
+        : "Nothing stands out as a problem at the moment."
+    );
   }
 
   return { strengths, focus, nextSteps };

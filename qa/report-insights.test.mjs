@@ -11,9 +11,18 @@ const report = (changes = {}) => ({
 });
 const subject = (name, progress, lessons) => ({ subject: name, progress, lessons, color: "#000" });
 
-test("says nothing when no lessons are complete", () => {
+test("says it is waiting for lessons when none are complete", () => {
   const empty = report({ stats: { lessonsCompleted: 0, learningHours: "0h 0m", avgProgress: 0, currentStreak: 0 } });
-  assert.deepEqual(buildInsights(empty), { strengths: [], focus: [], nextSteps: [] });
+  const { strengths, focus, nextSteps } = buildInsights(empty);
+  assert.match(strengths[0], /after a few lessons/);
+  assert.match(focus[0], /after a few lessons/);
+  assert.deepEqual(nextSteps, ["Start Rowan's first lesson."]);
+});
+
+test("does not judge a subject on one lesson", () => {
+  const { strengths, focus } = buildInsights(report({ subjectProgress: [subject("Maths", 100, 1)] }));
+  assert.match(strengths[0], /too early to say/);
+  assert.match(focus[0], /too early to say/);
 });
 
 test("only names subjects the child has studied enough", () => {
@@ -28,8 +37,8 @@ test("only names subjects the child has studied enough", () => {
 test("two children with different lessons get different reports", () => {
   const a = buildInsights(report({ subjectProgress: [subject("Maths", 95, 4)] }));
   const b = buildInsights(report({ subjectProgress: [subject("Maths", 30, 4)] }));
-  assert.equal(a.focus.length, 0);
-  assert.equal(b.strengths.length, 0);
+  assert.match(a.strengths[0], /Maths is going well/);
+  assert.match(b.focus[0], /Maths needs more practice/);
   assert.notDeepEqual(a.nextSteps, b.nextSteps);
 });
 

@@ -494,16 +494,12 @@ export default function ReportPage() {
             </section>
 
             {/* ── Strengths & areas to focus ── */}
-            {(child.insights.strengths.length > 0 || child.insights.focus.length > 0) && (
+            {child.insights.strengths.length > 0 && (
               <section>
                 <h3 className="text-lg font-bold text-gray-900 mb-4">What the lessons show</h3>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  {child.insights.strengths.length > 0 && (
-                    <InsightCard title="✅ Strengths" items={child.insights.strengths} className="border-emerald-200 bg-emerald-50/50" />
-                  )}
-                  {child.insights.focus.length > 0 && (
-                    <InsightCard title="🎯 Areas to focus" items={child.insights.focus} className="border-amber-200 bg-amber-50/50" />
-                  )}
+                  <InsightCard title="✅ Strengths" items={child.insights.strengths} className="border-emerald-200 bg-emerald-50/50" />
+                  <InsightCard title="🎯 Areas to focus" items={child.insights.focus} className="border-amber-200 bg-amber-50/50" />
                 </div>
               </section>
             )}
