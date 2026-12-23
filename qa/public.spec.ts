@@ -60,3 +60,24 @@ for (const path of ["/", "/sign-up"]) {
     expect(findings).toEqual([]);
   });
 }
+
+for (const [plan, name, price] of [["premium", "Premium", "£9.99"], ["family", "Family", "£19.99"]]) {
+  test(`Subscribe button keeps the ${name} plan through signup`, async ({ page }) => {
+    await page.goto(new URL("/pricing", origin).href);
+    await page.locator(`a[href="/sign-up?plan=${plan}"]`).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Subscribe to ${name}`);
+    await expect(page.getByText(`${price} per month.`)).toBeVisible();
+
+    // A signed-out parent is asked to sign in and keeps the plan.
+    await page.goto(new URL(`/subscribe?plan=${plan}`, origin).href);
+    const destination = new URL(page.url());
+    expect(destination.pathname).toBe("/sign-in");
+    expect(destination.searchParams.get("redirect")).toBe(`/subscribe?plan=${plan}`);
+  });
+}
+
+test("Unknown pages offer a way back", async ({ page }) => {
+  const response = await page.goto(new URL("/this-page-does-not-exist", origin).href);
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("link", { name: "Go to the home page" })).toBeVisible();
+});
