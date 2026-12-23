@@ -3,6 +3,8 @@
 import { useCallback, useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useSession } from "@/lib/auth/client";
+import type { ReportChild, ReportData } from "@/lib/report/build-report";
+import type { ReportInsights } from "@/lib/report/insights";
 import Image from "next/image";
 import {
   ArrowLeft,
@@ -16,7 +18,6 @@ import {
   Clock,
   TrendingUp,
   Target,
-  Flame,
   Calendar,
   ChevronDown,
   SendHorizonal,
@@ -25,36 +26,36 @@ import {
 } from "lucide-react";
 
 // ── Types ──
-type Child = {
-  id: string;
-  name: string;
-  age: number;
-  avatar: string;
-  stats: { lessonsCompleted: number; learningHours: string; avgProgress: number; currentStreak: number };
-  subjectProgress: { subject: string; progress: number; color: string }[];
-  weeklyProgress: { week: string; progress: number }[];
-  monthlyProgress: { month: string; progress: number }[];
-  curriculumObjectives: { stage: string; subject: string; total: number; completed: number }[];
-  recentLessons: { topic: string; emoji: string; subject: string; timeAgo: string; score: number }[];
-};
-
-type ChildSummary = Pick<Child, "id" | "name" | "age" | "avatar">;
+type Child = ReportChild & Omit<ReportData, "child"> & { insights: ReportInsights };
 
 // Shown until the child's saved progress has loaded, and when there is none.
 const EMPTY_CHILD: Child = {
   id: "", name: "your child", age: 0, avatar: "🐣",
   stats: { lessonsCompleted: 0, learningHours: "0h 0m", avgProgress: 0, currentStreak: 0 },
   subjectProgress: [], weeklyProgress: [], monthlyProgress: [], curriculumObjectives: [], recentLessons: [],
+  daysSinceLastLesson: null,
+  insights: { strengths: [], focus: [], nextSteps: [] },
 };
 
 const reportFilename = (name: string) => `KokoLearn-Report-${name}-${new Date().toISOString().split("T")[0]}`;
 
 type ExportFormat = "pdf" | "docx" | "email" | null;
 
+function InsightCard({ title, items, className }: { title: string; items: string[]; className: string }) {
+  return (
+    <div className={`rounded-xl border p-5 ${className}`}>
+      <h4 className="mb-3 text-sm font-bold text-gray-900">{title}</h4>
+      <ul className="list-disc space-y-1.5 pl-4 text-sm text-gray-700">
+        {items.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+    </div>
+  );
+}
+
 export default function ReportPage() {
   const { data: session } = useSession();
   const [child, setChild] = useState<Child>(EMPTY_CHILD);
-  const [childList, setChildList] = useState<ChildSummary[]>([]);
+  const [childList, setChildList] = useState<ReportChild[]>([]);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "empty" | "error">("loading");
   const [exportFormat, setExportFormat] = useState<ExportFormat>(null);
   const [customFilename, setCustomFilename] = useState(reportFilename(EMPTY_CHILD.name));
@@ -90,7 +91,7 @@ export default function ReportPage() {
         return;
       }
       const { child: summary, ...progress } = data.report;
-      setChild({ ...summary, ...progress });
+      setChild({ ...summary, ...progress, insights: data.insights });
       setCustomFilename(reportFilename(summary.name));
       setLoadState(progress.stats.lessonsCompleted > 0 ? "ready" : "empty");
     } catch {
@@ -112,7 +113,7 @@ export default function ReportPage() {
       const res = await fetch("/api/report/pdf", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ child, filename: customFilename }),
+        body: JSON.stringify({ childName: child.name, filename: customFilename }),
       });
       if (res.status === 403) {
         setNeedsAddon(true);
@@ -144,7 +145,7 @@ export default function ReportPage() {
       const res = await fetch("/api/report/docx", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ child, filename: customFilename }),
+        body: JSON.stringify({ childName: child.name, filename: customFilename }),
       });
       if (res.status === 403) {
         setNeedsAddon(true);
@@ -411,7 +412,6 @@ export default function ReportPage() {
             <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm font-medium text-emerald-700 animate-fade-in">
               <Check className="h-4 w-4" />
               {sentTo ? `Report emailed to ${sentTo}!` : "Report downloaded successfully!"}
-              <span className="text-emerald-500 text-xs ml-1">(saved to our system)</span>
             </div>
           )}
         </div>
@@ -460,7 +460,7 @@ export default function ReportPage() {
                 {[
                   { label: "Lessons Completed", value: child.stats.lessonsCompleted, bg: "bg-primary-50", color: "text-primary" },
                   { label: "Learning Hours", value: child.stats.learningHours, bg: "bg-amber-50", color: "text-amber-600" },
-                  { label: "Average Progress", value: `${child.stats.avgProgress}%`, bg: "bg-emerald-50", color: "text-emerald-600" },
+                  { label: "Average Score", value: `${child.stats.avgProgress}%`, bg: "bg-emerald-50", color: "text-emerald-600" },
                   { label: "Current Streak", value: `${child.stats.currentStreak} days 🔥`, bg: "bg-red-50", color: "text-red-500" },
                 ].map((s) => (
                   <div key={s.label} className={`rounded-xl ${s.bg} p-4`}>
@@ -493,104 +493,26 @@ export default function ReportPage() {
               </div>
             </section>
 
-            {/* ── Skill Heatmap ── */}
-            <section>
-              <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                <Flame className="h-5 w-5 text-amber-500" />
-                Skill Heatmap
-              </h3>
-              <p className="text-xs text-gray-500 mb-3">Darker = more progress. Hover for details.</p>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8">
-                {[
-                  { skill: "Addition", lvl: 90 }, { skill: "Subtraction", lvl: 85 }, { skill: "Multiplication", lvl: 60 },
-                  { skill: "Division", lvl: 45 }, { skill: "Reading", lvl: 75 }, { skill: "Writing", lvl: 65 },
-                  { skill: "Spelling", lvl: 70 }, { skill: "Biology", lvl: 55 }, { skill: "Physics", lvl: 40 },
-                  { skill: "Chemistry", lvl: 35 }, { skill: "Maps", lvl: 50 }, { skill: "Timelines", lvl: 30 },
-                  { skill: "Creativity", lvl: 80 }, { skill: "Problem Solving", lvl: 68 }, { skill: "Memory", lvl: 72 },
-                  { skill: "Focus", lvl: 60 },
-                ].map((s) => {
-                  const alpha = 0.15 + (s.lvl / 100) * 0.85;
-                  return (
-                    <div
-                      key={s.skill}
-                      title={`${s.skill}: ${s.lvl}% progress`}
-                      className="group relative flex min-h-[68px] flex-col items-center justify-center rounded-lg border border-orange-200/60 px-2 py-2.5 text-center cursor-help transition-transform hover:scale-105"
-                      style={{ backgroundColor: `rgba(249, 115, 22, ${alpha})` }}
-                    >
-                      <p className="w-full break-words text-[11px] font-semibold leading-tight text-[#111827]">
-                        {s.skill}
-                      </p>
-                      <p className="mt-0.5 text-base font-bold text-[#111827]">{s.lvl}%</p>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="mt-4 flex flex-wrap gap-3 text-xs">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded" style={{ background: "rgba(249,115,22,0.85)" }} />
-                  <span className="text-gray-500">Strong (70-100%)</span>
+            {/* ── Strengths & areas to focus ── */}
+            {(child.insights.strengths.length > 0 || child.insights.focus.length > 0) && (
+              <section>
+                <h3 className="text-lg font-bold text-gray-900 mb-4">What the lessons show</h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {child.insights.strengths.length > 0 && (
+                    <InsightCard title="✅ Strengths" items={child.insights.strengths} className="border-emerald-200 bg-emerald-50/50" />
+                  )}
+                  {child.insights.focus.length > 0 && (
+                    <InsightCard title="🎯 Areas to focus" items={child.insights.focus} className="border-amber-200 bg-amber-50/50" />
+                  )}
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded" style={{ background: "rgba(249,115,22,0.55)" }} />
-                  <span className="text-gray-500">Developing (40-69%)</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded" style={{ background: "rgba(249,115,22,0.25)" }} />
-                  <span className="text-gray-500">Needs Focus (0-39%)</span>
-                </div>
-              </div>
-            </section>
+              </section>
+            )}
 
-            {/* ── Strengths & Areas for Improvement ── */}
-            <section>
-              <h3 className="text-lg font-bold text-gray-900 mb-4">Personalised Insights</h3>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-5">
-                  <h4 className="font-bold text-emerald-700 text-sm flex items-center gap-1.5 mb-3">
-                    ✅ Strengths
-                  </h4>
-                  <ul className="space-y-1.5 text-sm text-gray-700">
-                    <li className="flex items-start gap-2">
-                      <span className="text-emerald-500 mt-0.5">•</span>
-                      Strong engagement with dinosaur-themed maths lessons — uses interest-driven learning effectively
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-emerald-500 mt-0.5">•</span>
-                      Maintains a {child.stats.currentStreak}-day learning streak — shows consistent commitment
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-emerald-500 mt-0.5">•</span>
-                      Excels in creative subjects — Art & Design at {child.subjectProgress.find(s => s.subject.includes("Art"))?.progress || 70}%
-                    </li>
-                  </ul>
-                </div>
-                <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-5">
-                  <h4 className="font-bold text-amber-700 text-sm flex items-center gap-1.5 mb-3">
-                    🎯 Areas to Focus
-                  </h4>
-                  <ul className="space-y-1.5 text-sm text-gray-700">
-                    <li className="flex items-start gap-2">
-                      <span className="text-amber-500 mt-0.5">•</span>
-                      History and Geography need more attention — try adventure-themed lessons
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-amber-500 mt-0.5">•</span>
-                      Science scores dip mid-week — consider shorter, more frequent sessions
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-amber-500 mt-0.5">•</span>
-                      Weekend engagement drops ~15% — gamified weekend challenges could help
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            {/* ── Curriculum Coverage ── */}
-            <section>
+            {/* ── Curriculum Objectives ── */}
+            {child.curriculumObjectives.length > 0 && <section>
               <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
                 <Target className="h-5 w-5 text-primary" />
-                National Curriculum Coverage — {child.age <= 7 ? "KS1" : "KS2"}
+                National Curriculum objectives — {child.age <= 7 ? "KS1" : "KS2"}
               </h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 {child.curriculumObjectives.map((obj) => {
@@ -601,7 +523,7 @@ export default function ReportPage() {
                         <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary">
                           {obj.stage}
                         </span>
-                        <span className="text-xs font-bold text-gray-400">{obj.completed}/{obj.total} objectives</span>
+                        <span className="text-xs font-bold text-gray-400">{obj.completed} met of {obj.total} tried</span>
                       </div>
                       <h4 className="text-sm font-semibold text-gray-900">{obj.subject}</h4>
                       <div className="mt-2 flex items-center gap-3">
@@ -614,7 +536,7 @@ export default function ReportPage() {
                   );
                 })}
               </div>
-            </section>
+            </section>}
 
             {/* ── Recent Activity ── */}
             <section>
@@ -623,8 +545,8 @@ export default function ReportPage() {
                 Recent Lesson Activity
               </h3>
               <div className="space-y-2">
-                {child.recentLessons.map((lesson) => (
-                  <div key={lesson.topic} className="flex items-center gap-3 rounded-xl border border-gray-100 p-3">
+                {child.recentLessons.map((lesson, i) => (
+                  <div key={`${lesson.topic}-${i}`} className="flex items-center gap-3 rounded-xl border border-gray-100 p-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-50 text-xl">
                       {lesson.emoji}
                     </div>
@@ -641,28 +563,24 @@ export default function ReportPage() {
             </section>
 
             {/* ── Recommendations ── */}
-            <section>
-              <h3 className="text-lg font-bold text-gray-900 mb-4">Recommended Next Steps</h3>
-              <div className="space-y-3">
-                {[
-                  { emoji: "🦕", text: "Continue dinosaur-themed maths — it's working brilliantly. Try introducing multiplication through 'Dino Pack Counting'." },
-                  { emoji: "🗺️", text: "Start a weekly 'Country of the Week' geography challenge to boost map skills and cultural awareness." },
-                  { emoji: "🧪", text: "Add 2 short science quizzes per week — aim for Tuesday and Thursday when engagement peaks." },
-                ].map((rec, i) => (
-                  <div key={i} className="flex items-start gap-3 rounded-xl border border-primary-100 bg-primary-50/20 p-4">
-                    <span className="text-xl mt-0.5">{rec.emoji}</span>
-                    <p className="text-sm text-gray-700">{rec.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
+            {child.insights.nextSteps.length > 0 && (
+              <section>
+                <h3 className="text-lg font-bold text-gray-900 mb-4">Suggested next steps</h3>
+                <ul className="space-y-3">
+                  {child.insights.nextSteps.map((step) => (
+                    <li key={step} className="rounded-xl border border-primary-100 bg-primary-50/20 p-4 text-sm text-gray-700">
+                      {step}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
 
           {/* ── Footer ── */}
           <div className="border-t border-gray-100 p-6 sm:p-8 text-center text-xs text-gray-400">
             <p>Generated by KokoLearn.org — AI-powered tutoring aligned to the UK National Curriculum</p>
             <p className="mt-1">A brand of AiConsultancy.org.uk · <span className="underline">https://kokolearn.org</span></p>
-            <p className="mt-1">Report saved to our system for future reference.</p>
           </div>
         </div>
 

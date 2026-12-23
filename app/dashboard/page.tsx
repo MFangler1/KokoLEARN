@@ -1005,7 +1005,7 @@ export default function Dashboard() {
                 Want a printable report?
               </h2>
               <p className="mt-1 text-white/80 max-w-lg">
-                Download a detailed PDF showing {child.name}&apos;s progress, skill heatmap, curriculum coverage, and personalised recommendations.
+                Download a detailed PDF showing {child.name}&apos;s progress, curriculum objectives and suggested next steps.
               </p>
             </div>
             <Link

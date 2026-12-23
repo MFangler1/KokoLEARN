@@ -7,11 +7,12 @@ export type ReportChild = { id: string; name: string; age: number; avatar: strin
 export type ReportData = {
   child: ReportChild;
   stats: { lessonsCompleted: number; learningHours: string; avgProgress: number; currentStreak: number };
-  subjectProgress: { subject: string; progress: number; color: string }[];
+  subjectProgress: { subject: string; progress: number; lessons: number; color: string }[];
   weeklyProgress: { week: string; progress: number }[];
   monthlyProgress: { month: string; progress: number }[];
   curriculumObjectives: { stage: string; subject: string; total: number; completed: number }[];
   recentLessons: { topic: string; emoji: string; subject: string; timeAgo: string; score: number }[];
+  daysSinceLastLesson: number | null;
 };
 
 type LessonRow = {
@@ -121,7 +122,7 @@ export async function buildReport(
         currentStreak: currentStreak(lessons),
       },
       subjectProgress: [...bySubject].map(([subject, rows], i) => ({
-        subject, progress: average(rows), color: COLORS[i % COLORS.length],
+        subject, progress: average(rows), lessons: rows.length, color: COLORS[i % COLORS.length],
       })),
       weeklyProgress: [6, 5, 4, 3, 2, 1, 0].map((n) => {
         const date = daysAgo(n);
@@ -143,6 +144,9 @@ export async function buildReport(
         timeAgo: timeAgo(l.created_at),
         score: l.score || 0,
       })),
+      daysSinceLastLesson: lessons[0]?.created_at
+        ? Math.max(0, Math.floor((Date.now() - new Date(lessons[0].created_at).getTime()) / 86400000))
+        : null,
     },
   };
 }

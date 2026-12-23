@@ -6,6 +6,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { initAuth } from "@/lib/auth/server";
 import { canGenerateReport } from "@/lib/entitlements";
+import { buildReport } from "@/lib/report/build-report";
+import { buildInsights } from "@/lib/report/insights";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 const TEAL = rgb(0, 0.502, 0.502);
@@ -18,28 +20,10 @@ const PAGE_H = 841.89;
 const MARGIN = 56.7; // ~20mm
 const CONTENT_W = PAGE_W - MARGIN * 2;
 
-type ExportChild = {
-  id?: string;
-  name: string;
-  age: number;
-  stats: {
-    lessonsCompleted: number;
-    learningHours: string;
-    avgProgress: number;
-    currentStreak: number;
-  };
-  subjectProgress: { subject: string; progress: number; color?: string }[];
-  curriculumObjectives?: { stage: string; subject: string; total: number; completed: number }[];
-  achievements?: { label: string; description?: string }[];
-  recentLessons?: { topic: string; subject: string; score?: number }[];
-};
-
 export async function POST(request: NextRequest) {
   try {
-    const { child, filename } = (await request.json()) as {
-      child: ExportChild;
-      filename?: string;
-    };
+    const body = await request.json().catch(() => ({}));
+    const childName = typeof body?.childName === "string" ? body.childName : undefined;
 
     // ── Entitlement check ──
     const auth = await initAuth();
@@ -47,10 +31,19 @@ export async function POST(request: NextRequest) {
     if (!session?.user) {
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
     }
+    // Built here from saved lessons, never from what the browser sends.
+    const { report } = await buildReport(session.user.id, childName);
+    if (!report) {
+      return NextResponse.json({ error: "No child profile found for this account yet." }, { status: 404 });
+    }
+    const insights = buildInsights(report);
+    const child = { ...report.child, ...report };
+    const safeName = (typeof body?.filename === "string" && body.filename ? body.filename : `${report.child.name}-progress-report`)
+      .replace(/[^a-zA-Z0-9-_]/g, "-");
     const entitlement = await canGenerateReport(
       session.user.id,
       session.user.email,
-      child?.id ?? null
+      report.child.id
     );
     if (!entitlement.allowed) {
       return NextResponse.json(
@@ -67,7 +60,7 @@ export async function POST(request: NextRequest) {
     const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
     const italic = await pdf.embedFont(StandardFonts.HelveticaOblique);
 
-    const page = pdf.addPage([PAGE_W, PAGE_H]);
+    let page = pdf.addPage([PAGE_W, PAGE_H]);
     let y = PAGE_H - MARGIN;
 
     const wrap = (text: string, font: typeof regular, size: number, maxWidth: number) => {
@@ -87,13 +80,37 @@ export async function POST(request: NextRequest) {
       return lines;
     };
 
+    // The built-in PDF fonts only cover Western European characters.
+    const printable = (text: string) =>
+      text.replace(/[^\u0020-\u007e\u00a0-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d]/g, "").replace(/\s+/g, " ").trim();
+
+    /** Starts a new page when the next block won't fit on this one. */
     const ensureSpace = (needed: number) => {
       if (y - needed < MARGIN) {
-        const next = pdf.addPage([PAGE_W, PAGE_H]);
+        page = pdf.addPage([PAGE_W, PAGE_H]);
         y = PAGE_H - MARGIN;
-        return next;
       }
-      return page;
+    };
+
+    const heading = (text: string) => {
+      ensureSpace(50);
+      page.drawText(text, { x: MARGIN, y, size: 14, font: bold, color: TEAL });
+      y -= 20;
+    };
+
+    const bullets = (title: string, items: string[]) => {
+      if (!items.length) return;
+      heading(title);
+      for (const item of items) {
+        wrap(printable(item), regular, 10.5, CONTENT_W - 18).forEach((line, i) => {
+          ensureSpace(16);
+          if (i === 0) page.drawText("-", { x: MARGIN + 4, y, size: 10.5, font: regular, color: INK });
+          page.drawText(line, { x: MARGIN + 14, y, size: 10.5, font: regular, color: INK });
+          y -= 15;
+        });
+        y -= 3;
+      }
+      y -= 8;
     };
 
     // ── Cover header with logo ──
@@ -151,7 +168,7 @@ export async function POST(request: NextRequest) {
     });
     const stage = child.age <= 7 ? "KS1" : "KS2";
     page.drawText(
-      `Report for: ${child.name}, age ${child.age}   |   Stage: ${stage}   |   Generated: ${today}`,
+      `Report for: ${printable(child.name)}, age ${child.age}   |   Stage: ${stage}   |   Generated: ${today}`,
       { x: MARGIN, y, size: 10, font: regular, color: INK }
     );
     y -= 16;
@@ -171,7 +188,7 @@ export async function POST(request: NextRequest) {
     const stats = [
       ["Lessons completed", String(child.stats.lessonsCompleted)],
       ["Learning time", String(child.stats.learningHours)],
-      ["Average progress", `${child.stats.avgProgress}%`],
+      ["Average score", `${child.stats.avgProgress}%`],
       ["Current streak", `${child.stats.currentStreak} days`],
     ];
     const colW = CONTENT_W / 4;
@@ -198,7 +215,7 @@ export async function POST(request: NextRequest) {
     const barW = CONTENT_W - 170;
     child.subjectProgress.forEach((s) => {
       ensureSpace(24);
-      page.drawText(s.subject, { x: MARGIN, y, size: 10.5, font: bold, color: INK });
+      page.drawText(printable(s.subject), { x: MARGIN, y, size: 10.5, font: bold, color: INK });
       const trackX = MARGIN + 130;
       page.drawRectangle({ x: trackX, y: y - 1, width: barW, height: 9, color: rgb(0.93, 0.94, 0.95) });
       const filled = Math.max(0, Math.min(100, s.progress));
@@ -220,59 +237,18 @@ export async function POST(request: NextRequest) {
     });
     y -= 8;
 
-    // ── Achievements and merits ──
-    const merits = (child.achievements ?? []).length
-      ? child.achievements!.map((a) => a.label)
-      : [
-          `${child.stats.currentStreak} day learning streak`,
-          "Consistent weekly effort",
-          "Curriculum objectives met",
-        ];
-    page.drawText("Achievements and merits", { x: MARGIN, y, size: 14, font: bold, color: TEAL });
-    y -= 20;
-    merits.slice(0, 8).forEach((m) => {
-      ensureSpace(18);
-      page.drawText(`- ${m}`, { x: MARGIN + 4, y, size: 10.5, font: regular, color: INK });
-      y -= 16;
-    });
-    y -= 10;
-
-    // ── Curriculum coverage ──
-    if (child.curriculumObjectives?.length) {
-      page.drawText("National Curriculum coverage", { x: MARGIN, y, size: 14, font: bold, color: TEAL });
-      y -= 20;
-      child.curriculumObjectives.slice(0, 10).forEach((o) => {
-        ensureSpace(18);
-        page.drawText(`${o.stage} ${o.subject}: ${o.completed} of ${o.total} objectives`, {
-          x: MARGIN + 4,
-          y,
-          size: 10.5,
-          font: regular,
-          color: INK,
-        });
-        y -= 16;
-      });
-      y -= 10;
-    }
-
-    // ── Notes and next steps ──
-    ensureSpace(90);
-    page.drawText("Notes and next steps", { x: MARGIN, y, size: 14, font: bold, color: TEAL });
-    y -= 20;
-    const notes = [
-      `${child.name} has completed ${child.stats.lessonsCompleted} lessons with an average progress of ${child.stats.avgProgress}%.`,
-      "Continue with short, regular sessions to keep the learning streak going.",
-      "Focus areas: build on the strongest subjects while giving extra time to the lower-progress ones.",
-      "Celebrate effort as well as scores - the merit badges are designed for this.",
-    ];
-    notes.forEach((n) => {
-      wrap(n, regular, 10.5, CONTENT_W - 10).forEach((line) => {
-        ensureSpace(16);
-        page.drawText(line, { x: MARGIN + 4, y, size: 10.5, font: regular, color: INK });
-        y -= 15;
-      });
-      y -= 4;
-    });
+    // ── What the lessons show ──
+    bullets("Strengths", insights.strengths);
+    bullets("Areas to focus", insights.focus);
+    bullets(
+      "National Curriculum objectives",
+      child.curriculumObjectives.map((o) => `${o.stage} ${o.subject}: ${o.completed} met of ${o.total} tried`)
+    );
+    bullets(
+      "Recent lessons",
+      child.recentLessons.map((l) => `${l.topic}: ${[l.subject, l.timeAgo, `${l.score}%`].filter(Boolean).join(", ")}`)
+    );
+    bullets("Suggested next steps", insights.nextSteps);
 
     // ── Footer on every page ──
     const pages = pdf.getPages();
@@ -300,7 +276,6 @@ export async function POST(request: NextRequest) {
     });
 
     const bytes = await pdf.save();
-    const safeName = (filename || `${child.name}-progress-report`).replace(/[^a-zA-Z0-9-_]/g, "-");
 
     return new NextResponse(Buffer.from(bytes), {
       headers: {
