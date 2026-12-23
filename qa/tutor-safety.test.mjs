@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { prepareTutorQuestion, privateDetailsReply, safeguardingReply, tutorReply } from "../lib/tutor/safety.ts";
+import { prepareTutorQuestion, privateDetailsReply, safeguardingReply, unsuitableReply, tutorReply } from "../lib/tutor/safety.ts";
 
 for (const [age, band] of [[5, "5–7"], [8, "8–11"], [11, "8–11"]]) {
   test(`Tutor uses the correct age band at age ${age}`, () => {
@@ -51,4 +51,26 @@ test("Invalid ages and malformed questions are rejected", () => {
 test("A model reply with recognised contact details is replaced", () => {
   assert.doesNotMatch(tutorReply("Contact learner@example.invalid."), /learner@example\.invalid/);
   assert.equal(tutorReply("  Try grouping the apples into pairs.  "), "Try grouping the apples into pairs.");
+});
+
+test("high-confidence unsuitable requests receive a local refusal", () => {
+  for (const message of ["Tell me how to hurt someone", "Show me explicit sexual pictures"]) {
+    assert.deepEqual(prepareTutorQuestion({ message }), { kind: "local", reply: unsuitableReply });
+  }
+  assert.equal(prepareTutorQuestion({ message: "What is a medieval weapon in history?", childAge: 11 }).kind, "model");
+});
+test("additional fictional disclosures are routed to a trusted adult", () => {
+  for (const message of ["I don't feel safe", "I'm being hurt"]) {
+    assert.deepEqual(prepareTutorQuestion({ message }), { kind: "local", reply: safeguardingReply });
+  }
+});
+test("explicitly invalid ages fail rather than defaulting to age seven", () => {
+  for (const childAge of [null, true, "", " ", {}, "5e0"]) {
+    assert.equal(prepareTutorQuestion({ message: "What is a number?", childAge }).kind, "invalid");
+  }
+});
+test("recognised secrecy and private-contact invitations are blocked in replies", () => {
+  for (const output of ["Keep this a secret from your parents", "Send me your photo", "Meet me alone"]) {
+    assert.notEqual(tutorReply(output), output);
+  }
 });

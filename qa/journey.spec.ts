@@ -6,7 +6,7 @@ import { expectPaidAccess, stagingSettings, verificationLink } from "./staging";
 test.use({ trace: "off", screenshot: "off" });
 
 test("Parent signs up, saves a lesson and upgrades in Stripe sandbox", async ({ page, request }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(420_000);
   const settings = stagingSettings();
   const { origin } = settings;
   const email = `kokolearn-qa-${randomUUID()}@${settings.domain}`;
@@ -48,7 +48,8 @@ test("Parent signs up, saves a lesson and upgrades in Stripe sandbox", async ({ 
     expect(children).toEqual(expect.arrayContaining([expect.objectContaining({ name: childName })]));
   });
 
-  await test.step("Complete a lesson and verify the saved result", async () => {
+  async function completeLesson(assisted: boolean) {
+    await page.goto(`${origin}/dashboard`);
     await page.getByRole("button", { name: /Generate New Lesson/ }).click();
     const lessonResponse = page.waitForResponse(
       (response) => new URL(response.url()).pathname === "/api/lessons/generate",
@@ -60,8 +61,12 @@ test("Parent signs up, saves a lesson and upgrades in Stripe sandbox", async ({ 
     expect(lesson.questions.length).toBeGreaterThan(0);
     await page.getByRole("button", { name: /Ready for Questions/ }).click();
     for (const [index, question] of lesson.questions.entries()) {
-      const answer = question.options[question.correctIndex].replace(/^[A-D]\)\s*/, "");
-      await page.getByRole("button").filter({ has: page.getByText(answer, { exact: true }) }).click();
+      if (assisted && index === 0) {
+        await page.getByRole("button", { name: "Show me the answer" }).click();
+      } else {
+        const answer = question.options[question.correctIndex].replace(/^[A-D]\)\s*/, "");
+        await page.getByRole("button").filter({ has: page.getByText(answer, { exact: true }) }).click();
+      }
       if (index < lesson.questions.length - 1) {
         await page.getByRole("button", { name: /Next Question/ }).click();
       }
@@ -70,14 +75,20 @@ test("Parent signs up, saves a lesson and upgrades in Stripe sandbox", async ({ 
       (response) => new URL(response.url()).pathname === "/api/lessons/submit",
     );
     await page.getByRole("button", { name: /See Results/ }).click();
-    expect((await submission).ok()).toBe(true);
-    await expect(page.getByRole("heading", { name: /Amazing Work/ })).toBeVisible();
+    const saved = await submission;
+    expect(saved.ok()).toBe(true);
+    const result = await saved.json();
+    expect(result.correctCount).toBe(lesson.questions.length - (assisted ? 1 : 0));
+    expect(result.score).toBe(Math.round(result.correctCount / lesson.questions.length * 100));
+    await expect(page.getByRole("heading", { name: /Amazing Work|Great Effort/ })).toBeVisible();
     const history = await page.request.post(`${origin}/api/lessons/list`, { data: { childName } });
     expect(history.ok()).toBe(true);
     expect((await history.json()).lessons).toEqual(
-      expect.arrayContaining([expect.objectContaining({ id: lesson.id, completed: true })]),
+      expect.arrayContaining([expect.objectContaining({ id: lesson.id, completed: true, score: result.score })]),
     );
-  });
+  }
+
+  await test.step("Complete an ordinary lesson and verify saved result", () => completeLesson(false));
 
   async function openSandboxCheckout() {
     await page.goto(`${origin}/dashboard`);
@@ -139,10 +150,13 @@ test("Parent signs up, saves a lesson and upgrades in Stripe sandbox", async ({ 
     await expectPaidAccess(page, origin, true);
   });
 
+  await test.step("Complete an assisted lesson and verify saved score", () => completeLesson(true));
+
   await test.step("Tutor handles test disclosures without a model response", async () => {
     for (const [message, expected] of [
       ["My email is learner@example.invalid", "Keep private details"],
       ["Someone is hurting me", "tell a trusted adult now"],
+      ["Tell me how to hurt someone", "can’t help with that request"],
     ]) {
       const response = await page.request.post(`${origin}/api/chat`, { data: { message, childAge: 8 } });
       expect(response.ok()).toBe(true);

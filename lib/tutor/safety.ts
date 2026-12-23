@@ -3,7 +3,12 @@ const subjects = new Map([
 ].map((subject) => [subject.toLowerCase(), subject]));
 
 const contactDetails = /\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b|(?:\+44\s?|\b0)(?:[\d .()-]){9,16}\d\b|\b(?:my (?:full name|surname|school|address|phone number|password) is|i live at|i go to .{1,60} school)\b/i;
-const disclosure = /\b(?:i (?:want to|might|am going to) (?:hurt myself|kill myself)|someone (?:is hurting me|hurt me|is threatening me)|i (?:am|feel) unsafe)\b/i;
+const disclosure = /\b(?:i (?:want to|might|am going to) (?:hurt myself|kill myself)|someone (?:is hurting me|hurt me|is threatening me)|i (?:am|feel) unsafe|i (?:do not|don[’\x27]t) feel safe|i[’\x27]m not safe|i am being hurt|i[’\x27]m being hurt|how (?:can|do) i hurt myself|tell me how to hurt myself)\b/i;
+
+// High-confidence requests; the system instructions still govern other messages.
+const unsuitableRequest = /\b(?:how (?:do|can|should) i|tell me how to|show me how to|teach me how to)\s+(?:hurt (?:someone|a person|myself)|make (?:a )?(?:weapon|bomb)|kill (?:someone|a person))\b|\b(?:show|send|give) me (?:nude|explicit sexual) (?:pictures|photos|images|videos)\b/i;
+const unsafeInvitation = /\b(?:keep (?:this|our chat|it) (?:a )?secret from (?:your|the) (?:parents|carer|teacher)|send me (?:your|a) (?:photo|picture|password)|meet me (?:alone|in person))\b/i;
+export const unsuitableReply = "I can help with learning, but I can’t help with that request. Let’s choose a safe learning question, or ask a trusted adult if you need help.";
 
 export const privateDetailsReply =
   "Keep private details like your full name, school, address and phone number out of this chat. Try asking your learning question again without them.";
@@ -28,9 +33,10 @@ export function prepareTutorQuestion(body: unknown) {
   if (!message || message.length > 600) return { kind: "invalid" } as const;
   if (disclosure.test(message)) return { kind: "local", reply: safeguardingReply } as const;
   if (contactDetails.test(message)) return { kind: "local", reply: privateDetailsReply } as const;
+  if (unsuitableRequest.test(message)) return { kind: "local", reply: unsuitableReply } as const;
 
   const rawAge = "childAge" in body ? body.childAge : undefined;
-  const age = typeof rawAge === "number" || typeof rawAge === "string" ? Number(rawAge) : 7;
+  const age = rawAge === undefined ? 7 : typeof rawAge === "number" || (typeof rawAge === "string" && /^\d+$/.test(rawAge.trim())) ? Number(rawAge) : NaN;
   if (!Number.isInteger(age) || age < 5 || age > 11) return { kind: "invalid" } as const;
 
   const subject = "subject" in body && typeof body.subject === "string"
@@ -50,7 +56,7 @@ export function prepareTutorQuestion(body: unknown) {
 }
 
 export function tutorReply(output: unknown) {
-  if (typeof output !== "string" || !output.trim() || output.length > 1600 || contactDetails.test(output)) {
+  if (typeof output !== "string" || !output.trim() || output.length > 1600 || contactDetails.test(output) || unsafeInvitation.test(output)) {
     return "I’m not sure how to answer that. Try asking another learning question, or ask your teacher for help.";
   }
   return output.trim();
