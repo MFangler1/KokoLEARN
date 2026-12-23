@@ -153,7 +153,7 @@ export default function FAQPage() {
                 <div className="rounded-xl border border-primary-100/30 p-4">
                   <h3 className="font-semibold text-gray-900">Is there a free trial?</h3>
                   <p className="mt-1">
-                    Yes. New users get a free trial with full access to the platform. No payment details are required to start.
+                    Yes. New users get a 24-hour free trial with 2 personalised lessons for 1 child. No payment details are required to start.
                   </p>
                 </div>
 

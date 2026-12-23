@@ -224,7 +224,7 @@ export default function WhatParentsSeePage() {
       <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-gray-900">What you get as a parent</h2>
-          <p className="mt-3 text-base text-gray-600">Everything below is included from the moment you start your free trial.</p>
+          <p className="mt-3 text-base text-gray-600">Your free trial includes 2 lessons and basic progress tracking. Full progress reports come with a paid plan.</p>
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {included.map((item) => (
@@ -287,7 +287,7 @@ export default function WhatParentsSeePage() {
                 </li>
               ))}
             </ul>
-            <Link href="/pricing" className="mt-6 block rounded-xl bg-gradient-to-r from-primary to-secondary px-5 py-3 text-center text-sm font-semibold text-white shadow-sm hover:shadow-md transition-all">
+            <Link href="/sign-up?plan=premium" className="mt-6 block rounded-xl bg-gradient-to-r from-primary to-secondary px-5 py-3 text-center text-sm font-semibold text-white shadow-sm hover:shadow-md transition-all">
               Choose Premium
             </Link>
           </div>
@@ -303,7 +303,7 @@ export default function WhatParentsSeePage() {
                 </li>
               ))}
             </ul>
-            <Link href="/pricing" className="mt-6 block rounded-xl border border-primary/30 px-5 py-3 text-center text-sm font-semibold text-primary hover:bg-primary-50 transition-all">
+            <Link href="/sign-up?plan=family" className="mt-6 block rounded-xl border border-primary/30 px-5 py-3 text-center text-sm font-semibold text-primary hover:bg-primary-50 transition-all">
               Choose Family
             </Link>
           </div>
