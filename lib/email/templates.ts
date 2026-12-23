@@ -118,7 +118,7 @@ ${signature()}
 function unsubscribeNote(url?: string): string {
   if (!url) return "";
   return `<p style="margin:24px 0 0;padding-top:18px;border-top:1px solid ${line};font-size:12.5px;line-height:1.7;color:${faint}">
-  You are receiving this because you started a free trial with ${brand}.
+  You are receiving this because you created an account with ${brand}.
   <a href="${url}" style="color:${faint};text-decoration:underline">Unsubscribe from follow-up emails</a>.
 </p>`;
 }
@@ -136,7 +136,7 @@ export function welcomeEmail(params: { name: string }): { subject: string; html:
         "Progress tracked so you can see what is working",
       ])}
       ${button(`${siteUrl}/dashboard`, "Go to your dashboard")}
-      ${p("Your free trial includes 2 lessons, with no time limit. If it is a good fit, plans start at &pound;9.99 a month.", true)}
+      ${p("New to KokoLearn? You can try 2 lessons free, with no time limit. Plans start at &pound;9.99 a month.", true)}
       `,
       "Welcome to KokoLearn.org",
       { preheader: "Your KokoLearn.org account is ready — start with your child's first lesson." }
@@ -182,14 +182,14 @@ export function verifyEmailTemplate(params: { name?: string; url: string }): { s
     html: wrapper(
       `
       ${h1(`Confirm your email address${who}`)}
-      ${p(`Thank you for signing up to ${brand}. There is just one step left before your child can start their 2 free lessons.`)}
+      ${p(`Thank you for signing up to ${brand}. There is just one step left before your child can start learning.`)}
       ${p("Please click the button below to confirm this is your email address. You will be taken straight to your account, ready to set up your child's learning profile.")}
       ${button(params.url, "Confirm my email address")}
       ${p("For your security, this link is valid for one hour. If it has expired, you can request a new one from the sign-in page.")}
       ${p("If you did not create an account with us, no action is needed and you can safely ignore this email.", true)}
       `,
       "Confirm your email address",
-      { preheader: "One click to start your child's free trial." }
+      { preheader: "One click to confirm your email address." }
     ),
   };
 }

@@ -43,7 +43,12 @@ function SignInContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const explicitRedirect = safeInternalPath(searchParams.get("redirect"));
-  const message = searchParams.get("message");
+  const linkProblem = searchParams.has("error");
+  const message = linkProblem
+    ? "That link has expired or has already been used. Sign in below. If your email still needs confirming, we'll send you a new link."
+    : searchParams.get("message") === "verified"
+      ? "Your email is confirmed. Sign in to carry on."
+      : null;
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

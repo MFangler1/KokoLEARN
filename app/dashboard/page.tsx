@@ -302,7 +302,7 @@ function countCurrentStreak(lessons: any[]): number {
 
 export default function Dashboard() {
   const router = useRouter();
-  const { data: session, isPending: loading } = useSession();
+  const { data: session, isPending: loading, refetch } = useSession();
   const [activeChild, setActiveChild] = useState(childrenData[0]);
   // Load real child data from onboarding if available
   const [realChildren, setRealChildren] = useState<Child[] | null>(null);
@@ -457,7 +457,30 @@ export default function Dashboard() {
     );
   }
 
-  if (!session) return null;
+  if (!session) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+        <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm" role="alert">
+          <h1 className="text-2xl font-bold text-gray-900">We couldn&apos;t load your dashboard</h1>
+          <p className="mt-2 text-sm text-gray-600">Try again. If that doesn&apos;t work, sign in again.</p>
+          <button type="button" onClick={() => refetch()} className="mt-6 w-full rounded-xl bg-primary-800 py-3 text-sm font-semibold text-white hover:bg-primary-900">
+            Try again
+          </button>
+          <button
+            type="button"
+            onClick={async () => {
+              // Clear the old sign-in first, or the sign-in page sends them back here.
+              await signOut().catch(() => {});
+              window.location.href = "/sign-in";
+            }}
+            className="mt-3 py-2 text-sm text-gray-600 underline hover:text-primary-800"
+          >
+            Sign in again
+          </button>
+        </div>
+      </main>
+    );
+  }
 
   const authUser = session.user;
   const fullName = authUser.name || authUser.email || "User";

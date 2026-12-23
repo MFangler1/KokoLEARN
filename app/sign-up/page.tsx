@@ -76,7 +76,7 @@ function SignUpContent() {
         password: form.password,
         name: `${form.firstName} ${form.lastName}`.trim(),
         callbackURL: planId
-          ? `/sign-in?message=verified&redirect=${encodeURIComponent(subscribePath(planId))}`
+          ? subscribePath(planId)
           : "/sign-in?message=verified",
         fetchOptions: {
           headers: { "x-captcha-response": captchaToken },
