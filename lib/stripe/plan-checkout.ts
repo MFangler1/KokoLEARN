@@ -11,7 +11,7 @@ export function planCheckout(options: {
   return {
     mode: "subscription",
     payment_method_types: ["card"],
-    branding_settings: { display_name: "AiConsultancy.org.uk (Mark Fenty)" },
+    branding_settings: { display_name: "AiConsultancy.org.uk Grimsby" },
     line_items: [{ price: options.priceId, quantity: 1 }],
     customer_email: options.email,
     metadata: { user_id: options.userId, plan: options.plan },
