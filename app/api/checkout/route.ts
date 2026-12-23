@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { PRICE_IDS } from "@/lib/stripe/server";
 import { checkoutPrice, checkoutSiteUrl } from "@/lib/stripe/checkout-config";
+import { planCheckout } from "@/lib/stripe/plan-checkout";
 import { getStripe } from "@/lib/stripe/server";
 import type { PlanType, BillingInterval } from "@/lib/stripe/server";
 import { initAuth } from "@/lib/auth/server";
@@ -98,19 +99,9 @@ export async function POST(req: Request) {
       );
     }
 
-    const stripeSession = await stripe.checkout.sessions.create({
-      mode: "subscription",
-      payment_method_types: ["card"],
-      branding_settings: { display_name: "AiConsultancy.org.uk (Mark Fenty)" },
-      line_items: [{ price: priceId, quantity: 1 }],
-      customer_email: session.user.email,
-      metadata: {
-        user_id: session.user.id,
-        plan,
-      },
-      success_url: `${siteUrl}/subscribe/done?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${siteUrl}/pricing`,
-    });
+    const stripeSession = await stripe.checkout.sessions.create(
+      planCheckout({ plan, priceId, siteUrl, userId: session.user.id, email: session.user.email })
+    );
 
     return NextResponse.json({ url: stripeSession.url });
   } catch (err) {
