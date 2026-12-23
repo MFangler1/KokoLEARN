@@ -35,7 +35,7 @@ Unlike traditional apps that serve the same content to every child, AI tutoring 
 
 **Why parents are switching**
 
-Research shows children learn up to 40% faster when content connects to their personal interests. AI makes that possible at scale. Every lesson becomes a conversation between the child and the content, not a one-size-fits-all lecture.
+Children often find it easier to stick with a topic when it connects to something they already love. AI makes that possible for every lesson. Every lesson becomes a conversation between the child and the content, not a one-size-fits-all lecture.
 
 **The National Curriculum connection**
 
@@ -66,7 +66,7 @@ AI tutoring isn't a gimmick — it's the most significant advance in home learni
     emoji: "📚",
     tags: ["Homework", "Stress", "Parenting", "Tips"],
     content: `
-Homework stress affects 7 in 10 UK families, according to recent surveys. But it doesn't have to be that way. Here are 5 research-backed strategies that actually work.
+Homework can be stressful for the whole family. But it doesn't have to be that way. Here are 5 practical strategies to try.
 
 **1. Create a "learning corner" — not a "homework station"**
 
@@ -116,9 +116,9 @@ When a child encounters something they're genuinely interested in, their brain r
 
 A child who loves space but is forced to learn fractions from a textbook has no dopamine trigger. Their brain treats the information as irrelevant — and retention suffers. But put those same fractions inside a rocket launch scenario, and suddenly the brain pays attention.
 
-**The research**
+**What it can look like**
 
-A 2025 University of Cambridge study found children using interest-based learning platforms showed 34% higher retention rates after 6 weeks compared to traditional worksheet methods. The gap widened to 47% for children previously identified as "disengaged."
+Take a child who switches off at a worksheet of fractions. Ask them to share fuel between rocket stages instead, and the maths is the same but the reason to do it has changed.
 
 **How AI makes this scalable**
 

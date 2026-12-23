@@ -334,7 +334,7 @@ export default function WhatParentsSeePage() {
             </Link>
           </div>
           <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-gray-500">
-            <Heart className="h-3.5 w-3.5 text-primary" /> Loved by UK families - curriculum aligned for ages 5-11
+            <Heart className="h-3.5 w-3.5 text-primary" /> Built for UK families - curriculum aligned for ages 5-11
           </p>
         </div>
       </section>

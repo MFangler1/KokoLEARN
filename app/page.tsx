@@ -167,25 +167,13 @@ export default function Home() {
                 />
                 <div className="mt-3 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-4 py-2 text-white shadow-lg">
                   <Star className="h-4 w-4 fill-white" />
-                  <span className="text-sm font-bold">Trusted by UK Parents</span>
+                  <span className="text-sm font-bold">For Ages 5–11</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      {/* ── TRUSTED BY ── */}
-      <FadeInSection>
-        <div className="border-y border-primary-100/30 bg-primary-50/30 py-4">
-          <p className="text-center text-xs font-medium uppercase tracking-widest text-primary mb-2">Trusted by parents &amp; educators across the UK</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {["National Curriculum", "UK Schools", "Parent Choice Award", "EduTech UK", "Ofsted Aligned"].map((name) => (
-              <span key={name} className="text-sm font-semibold text-primary/60 uppercase tracking-wider">{name}</span>
-            ))}
-          </div>
-        </div>
-      </FadeInSection>
 
       {/* ═══════════════════════════════════════════════════════
          SEND FRIENDLY SECTION
@@ -418,7 +406,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center mb-8">
               <span className="text-xs font-semibold uppercase tracking-widest text-primary">Why Parents Choose Us</span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Trusted by UK Families</h2>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Built for UK Families</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
@@ -452,7 +440,7 @@ export default function Home() {
             <div className="mx-auto max-w-2xl text-center">
               <span className="text-xs font-semibold uppercase tracking-widest text-primary">Everything you need</span>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Powerful Features for Growing Minds</h2>
-              <p className="mt-2 text-base text-gray-600">KokoLearn combines personalised learning with proven educational methods.</p>
+              <p className="mt-2 text-base text-gray-600">KokoLearn combines personalised lessons with clear progress tracking for parents.</p>
             </div>
           </FadeInSection>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -477,30 +465,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ── STATS ── */}
-      <FadeInSection>
-        <div className="bg-gradient-to-r from-primary to-secondary py-6 relative overflow-hidden">
-          <div className="hidden xl:block absolute right-10 top-1/2 -translate-y-1/2 pointer-events-none">
-            <Image src="/images/presenter-004.webp" alt="" width={120} height={120} className="object-contain opacity-85" />
-          </div>
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 gap-4 text-center lg:grid-cols-4">
-              {[
-                { number: "10,000+", label: "Lessons created" },
-                { number: "5,000+", label: "Happy students" },
-                { number: "95%", label: "Engagement rate" },
-                { number: "4.9★", label: "Parent rating" },
-              ].map((stat) => (
-                <div key={stat.label} className="animate-pulse-soft">
-                  <div className="text-2xl font-bold text-white sm:text-3xl">{stat.number}</div>
-                  <div className="mt-0.5 text-xs text-primary-100">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </FadeInSection>
 
       {/* ═══════════════════════════════════════════════════════
          FUTURE ROADMAP
