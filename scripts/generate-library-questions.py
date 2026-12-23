@@ -13,7 +13,7 @@ MANIFEST = os.path.join(ROOT, "public/images/library/manifest.json")
 OUT = os.path.join(ROOT, "lib/library/questions.json")
 PER_IMAGE = 10
 WORKERS = 5
-MODEL = "deepseek-chat"
+MODEL = "deepseek-flash"
 
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u2B00-\u2BFF]")
 
@@ -59,6 +59,7 @@ Return JSON only, exactly this shape:
 def call_api(key, prompt):
     body = json.dumps({
         "model": MODEL,
+        "thinking": {"type": "disabled"},
         "messages": [
             {"role": "system", "content": "You are an expert UK primary school teacher. Always respond with valid JSON only."},
             {"role": "user", "content": prompt},
