@@ -51,6 +51,7 @@ function SignInContent() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaAttempt, setCaptchaAttempt] = useState(0);
 
   // Post-sign-in destination chooser
   const [showChooser, setShowChooser] = useState(false);
@@ -76,7 +77,7 @@ function SignInContent() {
 
     try {
       const result = await signIn.email({
-        email,
+        email: email.trim().toLowerCase(),
         password,
         fetchOptions: {
           headers: { "x-captcha-response": captchaToken },
@@ -105,6 +106,9 @@ function SignInContent() {
       const message =
         err instanceof Error ? err.message : "Invalid email or password.";
       setError(message);
+      // A submitted Turnstile token may have been used even if sign-in failed.
+      setCaptchaToken("");
+      setCaptchaAttempt((attempt) => attempt + 1);
     } finally {
       setLoading(false);
     }
@@ -131,7 +135,7 @@ function SignInContent() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: forgotEmail,
+          email: forgotEmail.trim().toLowerCase(),
           redirectTo: `${window.location.origin}/reset-password`,
         }),
       });
@@ -303,6 +307,8 @@ function SignInContent() {
                 <input
                   type="email"
                   id="email"
+                  aria-describedby="email-case-hint"
+                  autoCapitalize="none"
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
@@ -312,6 +318,7 @@ function SignInContent() {
                   placeholder="you@example.com"
                   className="mt-1 block w-full rounded-lg border border-gray-200 px-4 py-3 text-sm placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
                 />
+                <p id="email-case-hint" className="mt-1 text-xs text-gray-600">Capital letters in your email don’t matter.</p>
               </div>
               <div>
                 <label
@@ -333,7 +340,7 @@ function SignInContent() {
                     placeholder="Enter your password"
                     className="block w-full rounded-lg border border-gray-200 px-4 py-3 pr-11 text-sm placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
                   />
-                  <p className="mt-1 text-xs font-semibold text-amber-600">Please enter details - CASE SENSITIVE</p>
+                  <p className="mt-1 text-xs font-semibold text-amber-600">Passwords are case-sensitive.</p>
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
@@ -366,7 +373,7 @@ function SignInContent() {
                 </div>
               )}
 
-              <TurnstileWidget onToken={setCaptchaToken} className="flex justify-center" />
+              <TurnstileWidget key={captchaAttempt} onToken={setCaptchaToken} className="flex justify-center" />
 
               <button
                 type="submit"
@@ -431,6 +438,7 @@ function SignInContent() {
                     <input
                       type="email"
                       id="forgot-email"
+                      autoCapitalize="none"
                       value={forgotEmail}
                       onChange={(e) => {
                         setForgotEmail(e.target.value);
