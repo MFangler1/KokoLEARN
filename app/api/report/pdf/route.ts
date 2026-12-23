@@ -149,7 +149,7 @@ export async function POST(request: NextRequest) {
       month: "long",
       year: "numeric",
     });
-    const stage = child.id === "alex" ? "KS1" : "KS2";
+    const stage = child.age <= 7 ? "KS1" : "KS2";
     page.drawText(
       `Report for: ${child.name}, age ${child.age}   |   Stage: ${stage}   |   Generated: ${today}`,
       { x: MARGIN, y, size: 10, font: regular, color: INK }

@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
               run: { color: "888888", size: 20 },
             }),
             new Paragraph({
-              text: `Generated: ${today}    |    Report for: ${child.name}, Age ${child.age}    |    Stage: ${child.id === "alex" ? "KS1" : "KS2"}`,
+              text: `Generated: ${today}    |    Report for: ${child.name}, Age ${child.age}    |    Stage: ${child.age <= 7 ? "KS1" : "KS2"}`,
               alignment: AlignmentType.CENTER,
               spacing: { after: 400 },
               run: { color: "666666", size: 18 },
@@ -228,7 +228,7 @@ export async function POST(request: NextRequest) {
 
             // ── Curriculum Coverage ──
             new Paragraph({
-              text: `National Curriculum Coverage - ${child.id === "alex" ? "KS1" : "KS2"}`,
+              text: `National Curriculum Coverage - ${child.age <= 7 ? "KS1" : "KS2"}`,
               heading: HeadingLevel.HEADING_2,
               spacing: { after: 200 },
               run: { color: primaryColor, bold: true, size: 28 },
