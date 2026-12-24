@@ -41,7 +41,7 @@ export async function POST(req: Request) {
       const checkout = await stripe.checkout.sessions.create({
         mode: "subscription",
         payment_method_types: ["card"],
-        branding_settings: { display_name: "AiConsultancy.org.uk Grimsby" },
+        branding_settings: { display_name: "AiConsultancy.org.uk (Grimsby)" },
         line_items: [{ price: priceId, quantity: 1 }],
         customer_email: session.user.email,
         // Copied onto the subscription so the parent can cancel it from My Plan.
@@ -68,7 +68,7 @@ export async function POST(req: Request) {
       const checkout = await stripe.checkout.sessions.create({
         mode: "subscription",
         payment_method_types: ["card"],
-        branding_settings: { display_name: "AiConsultancy.org.uk Grimsby" },
+        branding_settings: { display_name: "AiConsultancy.org.uk (Grimsby)" },
         line_items: [{ price: priceId, quantity: 1 }],
         customer_email: session.user.email,
         subscription_data: { metadata: { user_id: session.user.id } },
