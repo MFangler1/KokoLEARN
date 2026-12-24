@@ -35,7 +35,7 @@ Unlike traditional apps that serve the same content to every child, AI tutoring 
 
 **Why parents are switching**
 
-Research shows children learn up to 40% faster when content connects to their personal interests. AI makes that possible at scale. Every lesson becomes a conversation between the child and the content, not a one-size-fits-all lecture.
+Children often find it easier to stick with a topic when it connects to something they already love. AI makes that possible for every lesson. Every lesson becomes a conversation between the child and the content, not a one-size-fits-all lecture.
 
 **The National Curriculum connection**
 
@@ -66,7 +66,7 @@ AI tutoring isn't a gimmick — it's the most significant advance in home learni
     emoji: "📚",
     tags: ["Homework", "Stress", "Parenting", "Tips"],
     content: `
-Homework stress affects 7 in 10 UK families, according to recent surveys. But it doesn't have to be that way. Here are 5 research-backed strategies that actually work.
+Homework can be stressful for the whole family. But it doesn't have to be that way. Here are 5 practical strategies to try.
 
 **1. Create a "learning corner" — not a "homework station"**
 
@@ -116,9 +116,9 @@ When a child encounters something they're genuinely interested in, their brain r
 
 A child who loves space but is forced to learn fractions from a textbook has no dopamine trigger. Their brain treats the information as irrelevant — and retention suffers. But put those same fractions inside a rocket launch scenario, and suddenly the brain pays attention.
 
-**The research**
+**What it can look like**
 
-A 2025 University of Cambridge study found children using interest-based learning platforms showed 34% higher retention rates after 6 weeks compared to traditional worksheet methods. The gap widened to 47% for children previously identified as "disengaged."
+Take a child who switches off at a worksheet of fractions. Ask them to share fuel between rocket stages instead, and the maths is the same but the reason to do it has changed.
 
 **How AI makes this scalable**
 
@@ -179,32 +179,4 @@ export const industryRssFeeds = [
   { name: "Department for Education", url: "https://www.gov.uk/government/organisations/department-for-education", desc: "Official DfE updates & guidance" },
   { name: "EdTech Hub", url: "https://edtechhub.org", desc: "Evidence-based EdTech research" },
   { name: "Schools Week", url: "https://schoolsweek.co.uk", desc: "UK education news & investigations" },
-];
-
-// ── Testimonials (moderated feedback) ──
-export const testimonials = [
-  {
-    name: "Sarah M.",
-    role: "Parent of 7-year-old, Manchester",
-    date: "2026-05-22",
-    rating: 5,
-    text: "My son used to hate maths. Now he asks to do it — because every lesson involves dinosaurs. I can't recommend KokoLearn enough.",
-    approved: true,
-  },
-  {
-    name: "James P.",
-    role: "Parent of 9-year-old, Bristol",
-    date: "2026-05-18",
-    rating: 5,
-    text: "The voice narration feature has been a game-changer for my dyslexic daughter. She can finally learn independently without the frustration of reading dense text.",
-    approved: true,
-  },
-  {
-    name: "Mrs. Thompson",
-    role: "Year 4 Teacher, Leeds",
-    date: "2026-05-10",
-    rating: 4,
-    text: "We've been trialling KokoLearn with our lower-ability group and the results are promising. Children who normally disengage are choosing to do extra sessions. The curriculum mapping makes it easy to track against targets.",
-    approved: true,
-  },
 ];

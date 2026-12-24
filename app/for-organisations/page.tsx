@@ -21,7 +21,7 @@ const orgPricing = [
     discount: "20% off",
     popular: false,
     features: ["10 individual learner profiles", "Admin dashboard", "Progress reports per learner", "UK National Curriculum tracking", "Email support"],
-    cta: "Start FREE Trial",
+    cta: "Ask for a Quote",
   },
   {
     name: "Medium Group",
@@ -31,7 +31,7 @@ const orgPricing = [
     discount: "35% off",
     popular: true,
     features: ["30 individual learner profiles", "Admin dashboard + bulk reports", "Progress reports per learner", "UK National Curriculum tracking", "Priority support", "Dedicated onboarding session"],
-    cta: "Start FREE Trial",
+    cta: "Ask for a Quote",
   },
   {
     name: "Large Group",
@@ -41,7 +41,7 @@ const orgPricing = [
     discount: "50% off",
     popular: false,
     features: ["100 individual learner profiles", "Admin dashboard + bulk reports", "Progress reports per learner", "UK National Curriculum tracking", "Priority phone & email support", "Dedicated onboarding session", "Custom reporting"],
-    cta: "Start FREE Trial",
+    cta: "Ask for a Quote",
   },
   {
     name: "Enterprise",
@@ -96,7 +96,7 @@ export default function OrganisationsPage() {
             <HomeButton className="text-sm font-medium text-gray-600" />
             <Link href="/dashboard" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">User Dashboard</Link>
             <Link href="/sign-in" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">Sign In</Link>
-            <Link href="/sign-up" className="rounded-xl bg-gradient-to-r from-primary to-secondary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all">FREE TRIAL</Link>
+            <Link href="#enquire" className="rounded-xl bg-gradient-to-r from-primary to-secondary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all">Enquire</Link>
           </div>
         </div>
       </header>
@@ -118,15 +118,15 @@ export default function OrganisationsPage() {
               Bulk pricing from just £4.99 per seat. Same great platform, built for teams.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-0.5 transition-all">
-                Start FREE 24 Hour Trial
+              <Link href="#enquire" className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                Arrange a Walkthrough
                 <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Link>
               <a href="#pricing" className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white/80 px-8 py-4 text-lg font-semibold text-gray-700 hover:border-primary/30 hover:text-primary transition-all backdrop-blur-sm">
                 See pricing
               </a>
             </div>
-            <p className="mt-3 text-sm text-gray-500">No credit card required. Full access for 24 hours, for your whole team.</p>
+            <p className="mt-3 text-sm text-gray-500">Tell us about your setting and we&apos;ll arrange a walkthrough and pilot group.</p>
           </div>
         </div>
       </section>
@@ -157,8 +157,8 @@ export default function OrganisationsPage() {
                       </li>
                     ))}
                   </ul>
-                  <Link href="/sign-up" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 hover:shadow-xl transition-all">
-                    Start FREE Trial <ArrowRight className="h-4 w-4" />
+                  <Link href="#enquire" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 hover:shadow-xl transition-all">
+                    Talk to Us <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
@@ -176,7 +176,7 @@ export default function OrganisationsPage() {
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary">Bulk Pricing</span>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Volume discounts that scale with you</h2>
-            <p className="mt-4 text-lg text-gray-600">All plans include a FREE 24-hour trial. No credit card required. Cancel anytime.</p>
+            <p className="mt-4 text-lg text-gray-600">Send us an enquiry and we&apos;ll set up a pilot group and a quote.</p>
           </div>
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -204,8 +204,8 @@ export default function OrganisationsPage() {
                   ))}
                 </ul>
                 <Link
-                  href={plan.cta === "Contact Us" ? "#enquire" : "/sign-up"}
-                  className={`mt-8 block rounded-xl px-6 py-3 text-center font-semibold transition-all ${plan.popular || plan.cta === "Start FREE Trial" ? "bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/25 hover:shadow-xl" : "border-2 border-primary text-primary hover:bg-primary-50"}`}
+                  href="#enquire"
+                  className={`mt-8 block rounded-xl px-6 py-3 text-center font-semibold transition-all ${plan.popular || plan.cta === "Ask for a Quote" ? "bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/25 hover:shadow-xl" : "border-2 border-primary text-primary hover:bg-primary-50"}`}
                 >
                   {plan.cta}
                 </Link>
@@ -284,13 +284,10 @@ export default function OrganisationsPage() {
         </div>
         <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-white sm:text-4xl">Ready to bring KokoLearn to your organisation?</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">Try FREE for 24 hours with your team. No credit card, no commitment. See the difference personalised AI tutoring makes.</p>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">Tell us about your learners and we&apos;ll arrange a walkthrough. No commitment.</p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 font-semibold text-primary shadow-lg hover:bg-gray-100 hover:shadow-xl transition-all hover:-translate-y-0.5">
-              Start FREE 24 Hour Trial <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link href="#enquire" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-8 py-4 font-semibold text-white hover:bg-white/10 transition-all">
-              Talk to Our Team
+            <Link href="#enquire" className="group inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 font-semibold text-primary shadow-lg hover:bg-gray-100 hover:shadow-xl transition-all hover:-translate-y-0.5">
+              Arrange a Walkthrough <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
@@ -342,8 +339,7 @@ export default function OrganisationsPage() {
             </div>
           </div>
           <div className="mt-8 border-t border-primary-100/30 pt-6 text-center">
-            <p className="text-xs text-gray-400">&copy; {today} KokoLearn.org. A PAD-CIC initiative.</p>
-<div className="mt-4 text-center"><Link href="/admin" className="text-xs text-gray-400 hover:text-primary transition-colors">Admin</Link></div>
+            <p className="text-xs text-gray-400">&copy; {today} KokoLearn is a brand of AiConsultancy.org.uk (Grimsby).</p>
           </div>
         </div>
       </footer>

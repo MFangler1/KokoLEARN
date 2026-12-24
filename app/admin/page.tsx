@@ -13,7 +13,7 @@ import { organisationEnquiries } from "@/lib/db/schema";
 import { getSupabase } from "@/lib/supabase/server";
 import { desc } from "drizzle-orm";
 
-const BUILT_IN_ADMINS = ["mark.fenty+admin@gmail.com"];
+const BUILT_IN_ADMINS = ["mark.fenty@gmail.com", "mark.fenty+admin@gmail.com"];
 
 function adminEmails(): string[] {
   const fromEnv = (process.env.ADMIN_EMAILS ?? "")
@@ -222,6 +222,9 @@ export default async function AdminPage() {
           <div className="flex gap-2">
             <Link href="/dashboard" className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary/30 hover:text-primary transition-all">
               Customer dashboard
+            </Link>
+            <Link href="/admin/access" className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary/30 hover:text-primary transition-all">
+              Access codes
             </Link>
             <Link href="/testimonials/review" className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary/30 hover:text-primary transition-all">
               Testimonials review

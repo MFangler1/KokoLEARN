@@ -29,14 +29,14 @@ export default function RefundPage() {
       <main className="mx-auto w-full max-w-3xl px-4 pt-24 pb-10 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-primary-100/30 bg-white p-8 shadow-sm sm:p-12">
           <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Refund &amp; Cancellation Policy</h1>
-          <p className="mt-2 text-sm text-gray-500">Last updated: May 2026</p>
+          <p className="mt-2 text-sm text-gray-500">Last updated: December 2026</p>
 
           <div className="mt-8 space-y-8 text-sm leading-relaxed text-gray-700">
 
             <section>
               <h2 className="text-xl font-semibold text-gray-900">Free Trial</h2>
               <p className="mt-2">
-                KokoLearn.org offers a free trial for new users. During the trial period, you have full access to all features. No payment is required to start the trial, and it ends automatically — you are never auto-charged.
+                KokoLearn.org offers a free trial for new users. The trial includes 2 personalised lessons, voice narration and basic progress tracking for 1 child. No payment is required to start the trial, and it has no time limit. When you have used both lessons you can choose a paid plan. You are never charged automatically.
               </p>
             </section>
 
@@ -44,6 +44,9 @@ export default function RefundPage() {
               <h2 className="text-xl font-semibold text-gray-900">Subscription Plans</h2>
               <p className="mt-2">
                 KokoLearn.org offers various monthly subscription plans. Once you purchase, subscriptions renew automatically unless cancelled before the renewal date.
+              </p>
+              <p className="mt-2">
+                To cancel, sign in and choose <Link href="/dashboard/plan" className="text-secondary hover:underline">My Plan</Link> on your dashboard, or email <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a>. You can use your plan until the end of the period you have paid for.
               </p>
             </section>
 
@@ -69,7 +72,7 @@ export default function RefundPage() {
             <section>
               <h2 className="text-xl font-semibold text-gray-900">How to Request a Refund</h2>
               <p className="mt-2">
-                To request a refund, email us at <a href="mailto:Support@AiConsultancy.org.uk" className="text-secondary hover:underline">Support@AiConsultancy.org.uk</a> with:
+                To request a refund, email us at <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a> with:
               </p>
               <ul className="mt-2 list-disc pl-6 space-y-1">
                 <li>Your registered email address</li>
@@ -84,14 +87,14 @@ export default function RefundPage() {
             <section>
               <h2 className="text-xl font-semibold text-gray-900">Account Deletion</h2>
               <p className="mt-2">
-                You may request deletion of your account and all associated data at any time by emailing <a href="mailto:Support@AiConsultancy.org.uk" className="text-secondary hover:underline">Support@AiConsultancy.org.uk</a>. See our <Link href="/legal/privacy" className="text-secondary hover:underline">Privacy Policy</Link> for details.
+                You may request deletion of your account and all associated data at any time by emailing <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a>. See our <Link href="/legal/privacy" className="text-secondary hover:underline">Privacy Policy</Link> for details.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-gray-900">Contact</h2>
               <div className="mt-3 rounded-xl bg-primary-50 p-4 text-sm">
-                <p><strong>Email:</strong> <a href="mailto:Support@AiConsultancy.org.uk" className="text-secondary hover:underline">Support@AiConsultancy.org.uk</a></p>
+                <p><strong>Email:</strong> <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a></p>
                 <p className="mt-1"><strong>Company:</strong> AiConsultancy.org.uk (Grimsby)</p>
                 <p className="mt-1"><strong>Founder &amp; CEO:</strong> Mark Fenty</p>
               </div>
@@ -105,7 +108,6 @@ export default function RefundPage() {
       <footer className="mt-auto border-t border-primary-100/30 bg-primary-50/30 py-8">
         <div className="mx-auto max-w-5xl px-4 text-center text-sm text-gray-500">
           <p>&copy; {new Date().getFullYear()} KokoLearn.org — Built by AiConsultancy.org.uk (Grimsby)</p>
-<div className="mt-4 text-center"><Link href="/admin" className="text-xs text-gray-400 hover:text-primary transition-colors">Admin</Link></div>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-4">
             <Link href="/" className="inline-flex items-center rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-white hover:bg-primary-600 transition-all">Home</Link>
             <Link href="/legal/privacy" className="text-primary hover:underline">Privacy Policy</Link>

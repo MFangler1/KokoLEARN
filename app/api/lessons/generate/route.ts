@@ -4,44 +4,14 @@
 import { NextResponse } from "next/server";
 import { getSupabase } from "@/lib/supabase/server";
 import { buildLessonPrompt, parseLessonResponse, type GeneratedLesson } from "@/lib/curriculum/prompts";
+import { LESSON_SYSTEM_PROMPT, validateAndShuffleLesson } from "@/lib/curriculum/validate-lesson";
+import { askDeepSeek } from "@/lib/ai/deepseek";
 import { getNextObjective, getKeyStage, type Subject } from "@/lib/curriculum/data";
 import { initAuth } from "@/lib/auth/server";
 import { getTrialUsage } from "@/lib/trial";
 import { recentSeenQuestions, recordSeenQuestions, normaliseQuestion, isNearDuplicate } from "@/lib/questionMemory";
 import { hasFullFeatureAccess } from "@/lib/entitlements";
 import { attachImagesToQuestions, pickPictureQuestions } from "@/lib/imageLibrary";
-
-function validateAndShuffleLesson(lesson: GeneratedLesson, expectedQuestions: number): GeneratedLesson | null {
-  if (!lesson.title || !lesson.subject || !lesson.objective || !lesson.explanation) return null;
-  if (!Array.isArray(lesson.questions) || lesson.questions.length !== expectedQuestions) return null;
-
-  const questions = lesson.questions.map((question) => {
-    if (!question.question || !question.explanation || !Array.isArray(question.options) || question.options.length !== 4) {
-      return null;
-    }
-    if (!Number.isInteger(question.correctIndex) || question.correctIndex < 0 || question.correctIndex > 3) {
-      return null;
-    }
-
-    const options = question.options.map((option, index) => ({
-      text: String(option).replace(/^[A-D][).:]\s*/i, "").trim(),
-      correct: index === question.correctIndex,
-    }));
-    for (let index = options.length - 1; index > 0; index--) {
-      const swapIndex = crypto.getRandomValues(new Uint32Array(1))[0] % (index + 1);
-      [options[index], options[swapIndex]] = [options[swapIndex], options[index]];
-    }
-    const correctIndex = options.findIndex((option) => option.correct);
-    return {
-      ...question,
-      options: options.map((option, index) => `${String.fromCharCode(65 + index)}) ${option.text}`),
-      correctIndex,
-    };
-  });
-
-  if (questions.some((question) => question === null)) return null;
-  return { ...lesson, questions: questions as GeneratedLesson["questions"] };
-}
 
 export async function POST(req: Request) {
   try {
@@ -153,28 +123,14 @@ export async function POST(req: Request) {
       );
     }
 
-    const aiResponse = await fetch("https://api.deepseek.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: "deepseek-chat",
-        messages: [
-          {
-            role: "system",
-            content: "You are an expert UK primary school teacher. You create personalised, curriculum-aligned lessons. Always respond with valid JSON only.",
-          },
-          {
-            role: "user",
-            content: prompt,
-          },
-        ],
-        temperature: 0.7,
-        max_tokens: 4000,
-        response_format: { type: "json_object" },
-      }),
+    const aiResponse = await askDeepSeek(apiKey, {
+      messages: [
+        { role: "system", content: LESSON_SYSTEM_PROMPT },
+        { role: "user", content: prompt },
+      ],
+      temperature: 0.7,
+      maxTokens: 4000,
+      json: true,
     });
 
     if (!aiResponse.ok) {
@@ -224,19 +180,14 @@ export async function POST(req: Request) {
           difficulty,
           avoidQuestions: [...seen.samples, ...chosenLesson.questions.map((q) => q.question)],
         });
-        const retryRes = await fetch("https://api.deepseek.com/v1/chat/completions", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-          body: JSON.stringify({
-            model: "deepseek-chat",
-            messages: [
-              { role: "system", content: "You are an expert UK primary school teacher. You create personalised, curriculum-aligned lessons. Always respond with valid JSON only." },
-              { role: "user", content: retryPrompt },
-            ],
-            temperature: 0.8,
-            max_tokens: 4000,
-            response_format: { type: "json_object" },
-          }),
+        const retryRes = await askDeepSeek(apiKey, {
+          messages: [
+            { role: "system", content: LESSON_SYSTEM_PROMPT },
+            { role: "user", content: retryPrompt },
+          ],
+          temperature: 0.8,
+          maxTokens: 4000,
+          json: true,
         });
         if (retryRes.ok) {
           const retryData = await retryRes.json();

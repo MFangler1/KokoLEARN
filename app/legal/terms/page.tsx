@@ -29,7 +29,7 @@ export default function TermsPage() {
       <main className="mx-auto w-full max-w-3xl px-4 pt-24 pb-10 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-primary-100/30 bg-white p-8 shadow-sm sm:p-12">
           <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Terms &amp; Conditions</h1>
-          <p className="mt-2 text-sm text-gray-500">Last updated: May 2026</p>
+          <p className="mt-2 text-sm text-gray-500">Last updated: December 2026</p>
 
           <div className="mt-8 space-y-8 text-sm leading-relaxed text-gray-700">
 
@@ -53,7 +53,7 @@ export default function TermsPage() {
                 <li>You are responsible for maintaining the security of your account credentials</li>
                 <li>You are responsible for all activity under your account, including your children&apos;s usage</li>
                 <li>You must provide accurate and up-to-date information</li>
-                <li>You must promptly notify us of any unauthorised access at <a href="mailto:Support@AiConsultancy.org.uk" className="text-secondary hover:underline">Support@AiConsultancy.org.uk</a></li>
+                <li>You must promptly notify us of any unauthorised access at <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a></li>
               </ul>
             </section>
 
@@ -89,9 +89,10 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-gray-900">7. Payments &amp; Lifetime Access</h2>
+              <h2 className="text-xl font-semibold text-gray-900">7. Payments</h2>
               <ul className="mt-2 list-disc pl-6 space-y-1">
-                <li>KokoLearn.org offers various subscription plans and a one-time lifetime access option at the stated price</li>
+                <li>KokoLearn.org offers monthly subscription plans at the prices shown on our <Link href="/pricing" className="text-secondary hover:underline">pricing page</Link>. They renew automatically until cancelled</li>
+                <li>To cancel, sign in and choose <Link href="/dashboard/plan" className="text-secondary hover:underline">My Plan</Link> on your dashboard, or email <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a>. You can use your plan until the end of the period you have paid for</li>
                 <li>Payment is processed securely through our payment partner</li>
                 <li>A free trial is available for new users (limited per IP address)</li>
                 <li>Refunds are subject to our <Link href="/legal/refund" className="text-secondary hover:underline">Refund Policy</Link></li>
@@ -108,7 +109,7 @@ export default function TermsPage() {
             <section>
               <h2 className="text-xl font-semibold text-gray-900">9. Termination</h2>
               <ul className="mt-2 list-disc pl-6 space-y-1">
-                <li>You may delete your account at any time by contacting <a href="mailto:Support@AiConsultancy.org.uk" className="text-secondary hover:underline">Support@AiConsultancy.org.uk</a></li>
+                <li>You may delete your account at any time by contacting <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a></li>
                 <li>We may suspend or terminate accounts that violate these terms or engage in abusive behaviour</li>
                 <li>Upon termination, your data will be deleted in accordance with our Privacy Policy</li>
               </ul>
@@ -138,7 +139,7 @@ export default function TermsPage() {
             <section>
               <h2 className="text-xl font-semibold text-gray-900">13. Contact</h2>
               <div className="mt-3 rounded-xl bg-primary-50 p-4 text-sm">
-                <p><strong>Email:</strong> <a href="mailto:Support@AiConsultancy.org.uk" className="text-secondary hover:underline">Support@AiConsultancy.org.uk</a></p>
+                <p><strong>Email:</strong> <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a></p>
                 <p className="mt-1"><strong>Company:</strong> AiConsultancy.org.uk (Grimsby)</p>
                 <p className="mt-1"><strong>Founder &amp; CEO:</strong> Mark Fenty</p>
               </div>
@@ -152,7 +153,6 @@ export default function TermsPage() {
       <footer className="mt-auto border-t border-primary-100/30 bg-primary-50/30 py-8">
         <div className="mx-auto max-w-5xl px-4 text-center text-sm text-gray-500">
           <p>&copy; {new Date().getFullYear()} KokoLearn.org — Built by AiConsultancy.org.uk (Grimsby)</p>
-<div className="mt-4 text-center"><Link href="/admin" className="text-xs text-gray-400 hover:text-primary transition-colors">Admin</Link></div>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-4">
             <Link href="/" className="inline-flex items-center rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-white hover:bg-primary-600 transition-all">Home</Link>
             <Link href="/legal/privacy" className="text-primary hover:underline">Privacy Policy</Link>

@@ -132,7 +132,7 @@ export default function FAQPage() {
                 <div className="rounded-xl border border-primary-100/30 p-4">
                   <h3 className="font-semibold text-gray-900">Can I delete my account?</h3>
                   <p className="mt-1">
-                    Yes. You can request account deletion at any time by emailing <a href="mailto:Support@AiConsultancy.org.uk" className="text-secondary hover:underline">Support@AiConsultancy.org.uk</a>. All associated data will be permanently removed.
+                    Yes. You can request account deletion at any time by emailing <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a>. All associated data will be permanently removed.
                   </p>
                 </div>
               </div>
@@ -146,14 +146,14 @@ export default function FAQPage() {
                 <div className="rounded-xl border border-primary-100/30 p-4">
                   <h3 className="font-semibold text-gray-900">How much does KokoLearn cost?</h3>
                   <p className="mt-1">
-                    We offer three plans: a free 24-hour trial to get started, a monthly Premium plan for one child, and a Family plan for up to 4 children. See our <Link href="/#pricing" className="text-secondary hover:underline">pricing section</Link> for current prices.
+                    We offer three plans: a free trial with 2 lessons, a monthly Premium plan for one child, and a Family plan for up to 4 children. See our <Link href="/#pricing" className="text-secondary hover:underline">pricing section</Link> for current prices.
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-primary-100/30 p-4">
                   <h3 className="font-semibold text-gray-900">Is there a free trial?</h3>
                   <p className="mt-1">
-                    Yes. New users get a free trial with full access to the platform. No payment details are required to start.
+                    Yes. New users get 2 free personalised lessons for 1 child. There is no time limit. No payment details are required to start.
                   </p>
                 </div>
 
@@ -223,7 +223,7 @@ export default function FAQPage() {
                 <div className="rounded-xl border border-primary-100/30 p-4">
                   <h3 className="font-semibold text-gray-900">What if I have a technical problem?</h3>
                   <p className="mt-1">
-                    Email us at <a href="mailto:Support@AiConsultancy.org.uk" className="text-secondary hover:underline">Support@AiConsultancy.org.uk</a> and we&apos;ll help resolve any issues as quickly as possible.
+                    Email us at <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a> and we&apos;ll help resolve any issues as quickly as possible.
                   </p>
                 </div>
               </div>
@@ -236,7 +236,7 @@ export default function FAQPage() {
                 We&apos;re here to help. Reach out to us anytime:
               </p>
               <div className="mt-3 rounded-xl bg-primary-50 p-4 text-sm">
-                <p><strong>Email:</strong> <a href="mailto:Support@AiConsultancy.org.uk" className="text-secondary hover:underline">Support@AiConsultancy.org.uk</a></p>
+                <p><strong>Email:</strong> <a href="mailto:support@kokolearn.org" className="text-secondary hover:underline">support@kokolearn.org</a></p>
                 <p className="mt-1"><strong>Company:</strong> AiConsultancy.org.uk (Grimsby)</p>
                 <p className="mt-1"><strong>Founder &amp; CEO:</strong> Mark Fenty</p>
               </div>
@@ -250,7 +250,6 @@ export default function FAQPage() {
       <footer className="mt-auto border-t border-primary-100/30 bg-primary-50/30 py-8">
         <div className="mx-auto max-w-5xl px-4 text-center text-sm text-gray-500">
           <p>&copy; {new Date().getFullYear()} KokoLearn.org — Built by AiConsultancy.org.uk (Grimsby)</p>
-<div className="mt-4 text-center"><Link href="/admin" className="text-xs text-gray-400 hover:text-primary transition-colors">Admin</Link></div>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-4">
             <Link href="/" className="inline-flex items-center rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-white hover:bg-primary-600 transition-all">Home</Link>
             <Link href="/legal/privacy" className="text-primary hover:underline">Privacy Policy</Link>

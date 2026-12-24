@@ -17,7 +17,9 @@
     }
   ],
   "send_email": [
-    { "name": "SEND_EMAIL" }
+    {
+      "name": "SEND_EMAIL"
+    }
   ],
   "kv_namespaces": [
     {
@@ -37,5 +39,13 @@
   },
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "KOKOLEARN_ENV": "staging",
+    "NEXT_PUBLIC_SITE_URL": "https://kokolearn-staging.mark-fenty.workers.dev",
+    "STRIPE_TEST_PREMIUM_MONTHLY_PRICE_ID": "price_1ThnviBNbAfrXFszkm1edI5j",
+    "STRIPE_TEST_PREMIUM_ANNUAL_PRICE_ID": "price_1ThnviBNbAfrXFszyY4KGH9E",
+    "STRIPE_TEST_FAMILY_MONTHLY_PRICE_ID": "price_1ThnvjBNbAfrXFszfrBtH0yx",
+    "STRIPE_TEST_FAMILY_ANNUAL_PRICE_ID": "price_1ThnvjBNbAfrXFszvFW391vs"
   }
 }

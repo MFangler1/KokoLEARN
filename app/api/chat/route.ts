@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { initAuth } from "@/lib/auth/server";
 import { canUsePremiumFeatures } from "@/lib/entitlements";
 
+import { askDeepSeek } from "@/lib/ai/deepseek";
 import { prepareTutorQuestion, tutorReply } from "@/lib/tutor/safety";
 
 export async function POST(req: Request) {
@@ -40,18 +41,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "AI API key not configured" }, { status: 500 });
     }
 
-    const aiResponse = await fetch("https://api.deepseek.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: "deepseek-chat",
-        messages: question.messages,
-        temperature: 0.3,
-        max_tokens: 500,
-      }),
+    const aiResponse = await askDeepSeek(apiKey, {
+      messages: question.messages,
+      temperature: 0.3,
+      maxTokens: 500,
     });
 
     if (!aiResponse.ok) {

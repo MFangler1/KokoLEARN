@@ -1,3 +1,4 @@
+import "@/lib/auth/context-storage";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { betterAuth } from "better-auth";
 import { captcha } from "better-auth/plugins";
@@ -129,6 +130,8 @@ async function authBuilder() {
     },
     emailVerification: {
       sendOnSignUp: true,
+      // The email says a new link can be had from the sign-in page.
+      sendOnSignIn: true,
       autoSignInAfterVerification: true,
       sendVerificationEmail: async ({ user, url }) => {
         const content = verifyEmailTemplate({ name: user.name ?? undefined, url });

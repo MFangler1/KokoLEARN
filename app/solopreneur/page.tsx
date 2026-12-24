@@ -185,7 +185,7 @@ export default function SolopreneurPage() {
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold text-white sm:text-4xl">Ready to become a KokoLearn Solopreneur?</h2>
             <p className="mt-4 text-lg text-white/80">
-              Try the platform FREE for 24 hours, then express your interest and we&apos;ll walk you through everything.
+              Try 2 lessons free, then express your interest and we&apos;ll walk you through everything.
             </p>
             <div className="mt-10 flex flex-col items-center gap-6">
               <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 text-lg font-semibold text-primary shadow-lg hover:bg-gray-100 hover:shadow-xl transition-all hover:-translate-y-0.5">
@@ -218,7 +218,7 @@ export default function SolopreneurPage() {
                     <option value="network" className="text-gray-800">My professional network</option>
                     <option value="multiple" className="text-gray-800">Multiple audiences</option>
                   </select>
-                  <a href="mailto:Support@AiConsultancy.org.uk?subject=KokoLearn%20Solopreneur%20Enquiry&body=Hi%20Mark%2C%0A%0AI%27m%20interested%20in%20becoming%20a%20KokoLearn%20Solopreneur.%20Please%20contact%20me%20with%20more%20information.%0A%0AThanks"
+                  <a href="mailto:support@kokolearn.org?subject=KokoLearn%20Solopreneur%20Enquiry&body=Hi%20Mark%2C%0A%0AI%27m%20interested%20in%20becoming%20a%20KokoLearn%20Solopreneur.%20Please%20contact%20me%20with%20more%20information.%0A%0AThanks"
                     className="block w-full rounded-xl bg-white py-3 text-sm font-semibold text-primary text-center shadow-lg hover:bg-gray-100 hover:shadow-xl transition-all">
                     Send Enquiry →
                   </a>
@@ -278,8 +278,7 @@ export default function SolopreneurPage() {
             </div>
           </div>
           <div className="mt-8 border-t border-primary-100/30 pt-6 text-center">
-            <p className="text-xs text-gray-400">&copy; {new Date().getFullYear()} KokoLearn.org. A PAD-CIC initiative.</p>
-<div className="mt-4 text-center"><Link href="/admin" className="text-xs text-gray-400 hover:text-primary transition-colors">Admin</Link></div>
+            <p className="text-xs text-gray-400">&copy; {new Date().getFullYear()} KokoLearn is a brand of AiConsultancy.org.uk (Grimsby).</p>
           </div>
         </div>
       </footer>

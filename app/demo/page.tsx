@@ -201,7 +201,7 @@ export default function DemoPage() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50">
                   <Sparkles className="h-7 w-7 text-primary" />
                 </div>
-                <h2 className="mt-4 text-xl font-bold text-gray-900">Start Your FREE 24 Hour Trial</h2>
+                <h2 className="mt-4 text-xl font-bold text-gray-900">Start with 2 free lessons</h2>
                 <p className="mt-1 text-sm text-gray-500">No credit card required.</p>
               </div>
 
@@ -230,7 +230,7 @@ export default function DemoPage() {
               <div className="mt-6 rounded-xl bg-orange-50 border border-orange-200 p-4 text-center">
                 <p className="text-sm text-orange-800 font-semibold">Ready to try it properly?</p>
                 <p className="text-xs text-orange-700 mt-1">
-                  Create your own free 24-hour trial — no credit card, no demo login needed.
+                  Create your own account and try 2 lessons free — no credit card, no demo login needed.
                 </p>
                 <Link
                   href="/sign-up"
@@ -390,7 +390,7 @@ export default function DemoPage() {
 
             <div className="grid gap-6 lg:grid-cols-3">
               {[
-                { name: "24 Hour Trial", price: "£0", period: "24 hours", badge: "FREE", color: "bg-green-100 text-green-700",
+                { name: "Free Trial", price: "£0", period: "2 lessons", badge: "FREE", color: "bg-green-100 text-green-700",
                   features: ["2 personalised lessons", "Voice narration", "Basic progress", "1 child"],
                   popular: false, cta: "Try Free", href: "/sign-up" },
                 { name: "Premium", price: "£9.99", period: "per month", badge: "Most Popular", color: "bg-primary-100 text-primary",

@@ -99,7 +99,7 @@ ${signature()}
 
 <tr><td style="padding:22px 32px 26px;background:#f8fafc;border-top:1px solid ${line}">
   <p style="margin:0 0 8px;font-size:12.5px;line-height:1.7;color:${faint}">
-    ${brand} &mdash; a PAD-CIC initiative. If anything is unclear, reply to this email or write to
+    ${brand} &mdash; a brand of AiConsultancy.org.uk. If anything is unclear, reply to this email or write to
     <a href="mailto:support@kokolearn.org" style="color:${muted};text-decoration:underline">support@kokolearn.org</a>.
   </p>
   <p style="margin:0;font-size:12.5px;line-height:1.7;color:${faint}">
@@ -118,7 +118,7 @@ ${signature()}
 function unsubscribeNote(url?: string): string {
   if (!url) return "";
   return `<p style="margin:24px 0 0;padding-top:18px;border-top:1px solid ${line};font-size:12.5px;line-height:1.7;color:${faint}">
-  You are receiving this because you started a free trial with ${brand}.
+  You are receiving this because you created an account with ${brand}.
   <a href="${url}" style="color:${faint};text-decoration:underline">Unsubscribe from follow-up emails</a>.
 </p>`;
 }
@@ -136,7 +136,7 @@ export function welcomeEmail(params: { name: string }): { subject: string; html:
         "Progress tracked so you can see what is working",
       ])}
       ${button(`${siteUrl}/dashboard`, "Go to your dashboard")}
-      ${p("Your free 24-hour trial includes 2 lessons. If it is a good fit, plans start at &pound;9.99 a month.", true)}
+      ${p("New to KokoLearn? You can try 2 lessons free, with no time limit. Plans start at &pound;9.99 a month.", true)}
       `,
       "Welcome to KokoLearn.org",
       { preheader: "Your KokoLearn.org account is ready — start with your child's first lesson." }
@@ -182,14 +182,33 @@ export function verifyEmailTemplate(params: { name?: string; url: string }): { s
     html: wrapper(
       `
       ${h1(`Confirm your email address${who}`)}
-      ${p(`Thank you for signing up to ${brand}. There is just one step left before your child's free 24-hour trial begins.`)}
+      ${p(`Thank you for signing up to ${brand}. There is just one step left before your child can start learning.`)}
       ${p("Please click the button below to confirm this is your email address. You will be taken straight to your account, ready to set up your child's learning profile.")}
       ${button(params.url, "Confirm my email address")}
       ${p("For your security, this link is valid for one hour. If it has expired, you can request a new one from the sign-in page.")}
       ${p("If you did not create an account with us, no action is needed and you can safely ignore this email.", true)}
       `,
       "Confirm your email address",
-      { preheader: "One click to start your child's free trial." }
+      { preheader: "One click to confirm your email address." }
+    ),
+  };
+}
+
+export function planCancelledEmail(params: { plan: string; periodEnd: number | null }): { subject: string; html: string } {
+  const until = params.periodEnd
+    ? new Date(params.periodEnd * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" })
+    : "the end of the period you have paid for";
+  return {
+    subject: "Your KokoLearn.org plan is cancelled",
+    html: wrapper(
+      `
+      ${h1("Your plan is cancelled")}
+      ${p(`We have cancelled ${params.plan}. You can use it until ${until}, and you will not be charged again.`)}
+      ${p("Changed your mind? Sign in before then and choose My Plan on your dashboard to keep it.")}
+      ${p("If you did not ask for this, please reply to this email.", true)}
+      `,
+      "Your plan is cancelled",
+      { preheader: `You can use your plan until ${until}.` }
     ),
   };
 }
@@ -199,11 +218,11 @@ export function verifyEmailTemplate(params: { name?: string; url: string }): { s
 export function trialEndedEmail(params: { name?: string; unsubscribeUrl?: string }): { subject: string; html: string } {
   const who = params.name ? `, ${params.name.split(" ")[0]}` : "";
   return {
-    subject: "Your KokoLearn.org free trial has ended",
+    subject: "Ready for more lessons on KokoLearn.org?",
     html: wrapper(
       `
-      ${h1(`Your free trial has ended${who}`)}
-      ${p(`We hope your child enjoyed their first lessons on ${brand}. To carry on with unlimited lessons, progress reports and every subject, choose a plan below.`)}
+      ${h1(`Ready for more lessons${who}?`)}
+      ${p(`We hope your child is enjoying ${brand}. If you have not used your 2 free lessons yet, they are still there. To carry on with unlimited lessons, progress reports and every subject, choose a plan below.`)}
       ${planRow("Premium", "&pound;9.99 / month", "Unlimited personalised lessons, detailed and printable progress reports, full National Curriculum coverage, AI tutor chat, 1 child profile.")}
       ${planRow("Family", "&pound;19.99 / month", "Everything in Premium, plus up to 4 child profiles, individual progress tracking and a family dashboard.", true)}
       ${p("Both are month to month, so there is no tie-in and you can cancel whenever you like.")}
@@ -211,7 +230,7 @@ export function trialEndedEmail(params: { name?: string; unsubscribeUrl?: string
       ${p("Your child's progress and lesson history are saved, so nothing is lost while you decide.", true)}
       ${unsubscribeNote(params.unsubscribeUrl)}
       `,
-      "Your KokoLearn.org free trial has ended",
+      "Ready for more lessons on KokoLearn.org?",
       { preheader: "Plans start at £9.99 a month — your child's progress is saved." }
     ),
   };
@@ -223,15 +242,33 @@ export function feedbackRequestEmail(params: { name?: string; unsubscribeUrl?: s
     subject: "How did your child get on with KokoLearn.org?",
     html: wrapper(
       `
-      ${h1("We would value your thoughts")}
-      ${p(`${first ? `${first}, you` : "You"} tried ${brand} a few days ago. We would genuinely like to know how it went — what worked, what did not, and whether anything got in the way.`)}
-      ${p("Just reply to this email with a sentence or two. Every reply is read by a person, and it directly shapes what we build next.")}
-      ${button("mailto:support@kokolearn.org?subject=My%20KokoLearn.org%20feedback", "Reply with your feedback")}
-      ${p("Thank you — it genuinely helps.", true)}
+      ${h1("Two minutes, and it shapes what we build next")}
+      ${p(`${first ? `${first}, you` : "You"} tried ${brand} a few days ago. We would genuinely like to know how it went: what worked, what did not, and whether anything got in the way.`)}
+      ${p("It is ten short questions, mostly tick boxes, including whether the site and the lesson builder worked for you. If it did not work for you, that is the most useful answer we can get, so please say so.")}
+      ${button(`${siteUrl}/feedback`, "Tell us how it went")}
+      ${p("Every answer is read by a person, and it directly shapes what we build next.", true)}
       ${unsubscribeNote(params.unsubscribeUrl)}
       `,
       "How did it go?",
-      { preheader: "A sentence or two is all we need — every reply is read." }
+      { preheader: "Ten short questions. If it did not work, that is the answer we most need." }
+    ),
+  };
+}
+
+/** Sent to a parent who completes the feedback form. */
+export function feedbackThankYouEmail(): { subject: string; html: string } {
+  return {
+    subject: "Thank you for your KokoLearn.org feedback",
+    html: wrapper(
+      `
+      ${h1("Thank you for your feedback")}
+      ${p("Thank you for taking the time to tell us how the trial went. A person reads every reply, and it goes straight into what we fix next.")}
+      ${p("If you would like a reply, just answer this email and it comes to us directly.")}
+      ${p("Your child's progress is saved whenever you want to come back.", true)}
+      ${button(siteUrl, "Back to KokoLearn.org")}
+      `,
+      "Thank you",
+      { preheader: "A person reads every reply, and it shapes what we fix next." }
     ),
   };
 }
@@ -244,13 +281,13 @@ export function anotherTrialEmail(params: { name?: string; unsubscribeUrl?: stri
       `
       ${h1(`Ready to pick things up again${first ? `, ${first}` : ""}?`)}
       ${p(`Everything your child completed on ${brand} is saved — lessons, scores and progress — so starting again takes seconds.`)}
-      ${p("Your account also still includes free trial lessons: 2 personalised lessons every 24 hours, with no payment details needed.")}
+      ${p("If you have not used your 2 free lessons yet, they are still there, with no payment details needed.")}
       ${button(`${siteUrl}/sign-in`, "Sign in and carry on")}
       ${p("If it is not the right time, no action is needed — your account stays exactly as it is.", true)}
       ${unsubscribeNote(params.unsubscribeUrl)}
       `,
       "Come back to KokoLearn.org",
-      { preheader: "Your child's progress is saved, and free trial lessons are still available." }
+      { preheader: "Your child's progress is saved, and any unused free lessons are still there." }
     ),
   };
 }

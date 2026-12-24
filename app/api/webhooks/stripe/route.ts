@@ -3,9 +3,11 @@
 
 import { NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe/server";
+import { checkoutMayGrant, stripeMode } from "@/lib/stripe/checkout-config";
+import { grantPlan } from "@/lib/stripe/grant-plan";
 import { getDb } from "@/lib/db";
 import { subscriptions, reportAddons } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 
 /**
  * Map a Stripe subscription status to the app's stored status.
@@ -60,12 +62,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: message }, { status: 400 });
     }
 
+    if (event.livemode !== (stripeMode(process.env) === "live")) {
+      return NextResponse.json({ error: "Stripe event mode mismatch" }, { status: 400 });
+    }
+
     const db = await getDb();
 
     // Entitlement events MUST fail closed: if we cannot persist the grant,
     // tell Stripe to retry rather than silently swallowing a paid signup.
     switch (event.type) {
-      case "checkout.session.completed": {
+      case "checkout.session.completed":
+      case "checkout.session.async_payment_succeeded": {
         if (!db) {
           console.error("Webhook: D1 database unavailable — cannot grant access");
           return NextResponse.json(
@@ -75,6 +82,8 @@ export async function POST(req: Request) {
         }
 
         const session = event.data.object;
+        // A completed form is not proof that the subscription is payable/paid.
+        if (!checkoutMayGrant(session)) return NextResponse.json({ received: true });
         const userId = session.metadata?.user_id;
         if (!userId) {
           return NextResponse.json({ received: true });
@@ -107,7 +116,7 @@ export async function POST(req: Request) {
               await db
                 .update(reportAddons)
                 .set({ status: "active", stripeSubscriptionId: subId, updatedAt: now })
-                .where(eq(reportAddons.userId, userId));
+                .where(and(eq(reportAddons.userId, userId), eq(reportAddons.childId, childId)));
             } else {
               await db.insert(reportAddons).values({
                 userId,
@@ -143,41 +152,7 @@ export async function POST(req: Request) {
             console.log(`✅ Extended Questions add-on activated for user ${userId}`);
           } else {
             const plan = session.metadata?.plan || "premium";
-            if (existing) {
-              await db
-                .update(subscriptions)
-                .set({
-                  plan,
-                  status: "active",
-                  stripeSubscriptionId:
-                    typeof session.subscription === "string"
-                      ? session.subscription
-                      : existing.stripeSubscriptionId,
-                  stripeCustomerId:
-                    typeof session.customer === "string"
-                      ? session.customer
-                      : existing.stripeCustomerId,
-                  updatedAt: now,
-                })
-                .where(eq(subscriptions.userId, userId));
-            } else {
-              await db.insert(subscriptions).values({
-                id: crypto.randomUUID(),
-                userId,
-                plan,
-                status: "active",
-                stripeSubscriptionId:
-                  typeof session.subscription === "string"
-                    ? session.subscription
-                    : null,
-                stripeCustomerId:
-                  typeof session.customer === "string"
-                    ? session.customer
-                    : null,
-                createdAt: now,
-                updatedAt: now,
-              });
-            }
+            await grantPlan(db, userId, plan, session);
             console.log(`✅ Subscription activated for user ${userId}: ${plan}`);
           }
         } catch (err) {

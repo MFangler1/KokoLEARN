@@ -36,7 +36,7 @@ const included = [
   "Lesson history with scores for every activity",
   "Printable progress reports",
   "Safe environment: no ads, no social features",
-  "Up to 2 free trial lessons in the first 24 hours",
+  "2 free trial lessons",
 ];
 
 const dashboardCards = [
@@ -121,7 +121,7 @@ export default function WhatParentsSeePage() {
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-6 py-3 text-base font-semibold text-white shadow-lg shadow-primary/25 hover:shadow-xl transition-all">
-              Start Your FREE 24 Hour Trial
+              Start with 2 free lessons
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link href="/pricing" className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white/80 px-6 py-3 text-base font-semibold text-gray-700 hover:border-primary/30 hover:text-primary transition-all">
@@ -129,7 +129,7 @@ export default function WhatParentsSeePage() {
             </Link>
           </div>
           <p className="mt-3 text-xs font-semibold text-amber-600">
-            Only 2 lesson trials in FREE 24 hour period
+            No credit card required. No time limit.
           </p>
         </div>
       </section>
@@ -224,7 +224,7 @@ export default function WhatParentsSeePage() {
       <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-gray-900">What you get as a parent</h2>
-          <p className="mt-3 text-base text-gray-600">Everything below is included from the moment you start your free trial.</p>
+          <p className="mt-3 text-base text-gray-600">Your free trial includes 2 lessons and basic progress tracking. Full progress reports come with a paid plan.</p>
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {included.map((item) => (
@@ -258,9 +258,9 @@ export default function WhatParentsSeePage() {
 
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-            <h3 className="text-lg font-bold text-gray-900">24 Hour Trial</h3>
+            <h3 className="text-lg font-bold text-gray-900">Free Trial</h3>
             <p className="mt-1 text-3xl font-bold text-primary">£0</p>
-            <p className="text-xs text-gray-500">for 24 hours</p>
+            <p className="text-xs text-gray-500">for 2 lessons</p>
             <ul className="mt-4 space-y-2">
               {["2 personalised lessons", "Voice narration", "Basic progress tracking", "1 child profile"].map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm text-gray-700">
@@ -287,7 +287,7 @@ export default function WhatParentsSeePage() {
                 </li>
               ))}
             </ul>
-            <Link href="/pricing" className="mt-6 block rounded-xl bg-gradient-to-r from-primary to-secondary px-5 py-3 text-center text-sm font-semibold text-white shadow-sm hover:shadow-md transition-all">
+            <Link href="/sign-up?plan=premium" className="mt-6 block rounded-xl bg-gradient-to-r from-primary to-secondary px-5 py-3 text-center text-sm font-semibold text-white shadow-sm hover:shadow-md transition-all">
               Choose Premium
             </Link>
           </div>
@@ -303,7 +303,7 @@ export default function WhatParentsSeePage() {
                 </li>
               ))}
             </ul>
-            <Link href="/pricing" className="mt-6 block rounded-xl border border-primary/30 px-5 py-3 text-center text-sm font-semibold text-primary hover:bg-primary-50 transition-all">
+            <Link href="/sign-up?plan=family" className="mt-6 block rounded-xl border border-primary/30 px-5 py-3 text-center text-sm font-semibold text-primary hover:bg-primary-50 transition-all">
               Choose Family
             </Link>
           </div>
@@ -334,7 +334,7 @@ export default function WhatParentsSeePage() {
             </Link>
           </div>
           <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-gray-500">
-            <Heart className="h-3.5 w-3.5 text-primary" /> Loved by UK families - curriculum aligned for ages 5-11
+            <Heart className="h-3.5 w-3.5 text-primary" /> Built for UK families - curriculum aligned for ages 5-11
           </p>
         </div>
       </section>
@@ -357,8 +357,7 @@ export default function WhatParentsSeePage() {
             </div>
           </div>
           <div className="mt-6 border-t border-primary-100/50 pt-4 text-center text-2xs text-gray-400">
-            <span>&copy; {new Date().getFullYear()} KokoLearn.org. A PAD-CIC initiative. Operated by AiConsultancy.org.uk (Grimsby).</span>
-            <Link href="/admin" className="ml-2 inline-block py-3 text-2xs text-gray-400 underline hover:text-primary transition-colors">Admin</Link>
+            <span>&copy; {new Date().getFullYear()} KokoLearn is a brand of AiConsultancy.org.uk (Grimsby).</span>
           </div>
         </div>
       </footer>

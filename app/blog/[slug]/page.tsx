@@ -30,6 +30,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const today = new Date().getFullYear();
 
+  // Turn **bold** and *italic* markers inside a paragraph into real formatting
+  const renderInline = (text: string) =>
+    text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
+      if (part.length > 4 && part.startsWith("**") && part.endsWith("**")) {
+        return <strong key={i}>{part.slice(2, -2)}</strong>;
+      }
+      if (part.length > 2 && part.startsWith("*") && part.endsWith("*")) {
+        return <em key={i}>{part.slice(1, -1)}</em>;
+      }
+      return part;
+    });
+
   // Parse simple markdown-like content into paragraphs
   const renderContent = (content: string) => {
     return content.split("\n\n").map((block, i) => {
@@ -57,7 +69,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       // Regular paragraph
       return (
         <p key={i} className="text-gray-700 leading-relaxed my-3">
-          {block}
+          {renderInline(block)}
         </p>
       );
     });
@@ -199,8 +211,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
           </div>
           <div className="mt-8 border-t border-primary-100/30 pt-6 text-center">
-            <p className="text-xs text-gray-400">&copy; {today} KokoLearn.org. A PAD-CIC initiative.</p>
-<div className="mt-4 text-center"><Link href="/admin" className="text-xs text-gray-400 hover:text-primary transition-colors">Admin</Link></div>
+            <p className="text-xs text-gray-400">&copy; {today} KokoLearn is a brand of AiConsultancy.org.uk (Grimsby).</p>
           </div>
         </div>
       </footer>

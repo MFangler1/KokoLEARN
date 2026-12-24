@@ -152,7 +152,7 @@ export default function Home() {
               </div>
               <p className="mt-3 flex items-center gap-1.5 text-xs text-gray-500">
                 <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-green-50 text-xs text-green-600 font-bold">✓</span>
-                Try two personalised lessons in 24 hours. No credit card required.
+                Try 2 personalised lessons free. No credit card required.
               </p>
             </div>
             <div className="relative animate-fade-in">
@@ -167,25 +167,13 @@ export default function Home() {
                 />
                 <div className="mt-3 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-4 py-2 text-white shadow-lg">
                   <Star className="h-4 w-4 fill-white" />
-                  <span className="text-sm font-bold">Trusted by UK Parents</span>
+                  <span className="text-sm font-bold">For Ages 5–11</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      {/* ── TRUSTED BY ── */}
-      <FadeInSection>
-        <div className="border-y border-primary-100/30 bg-primary-50/30 py-4">
-          <p className="text-center text-xs font-medium uppercase tracking-widest text-primary mb-2">Trusted by parents &amp; educators across the UK</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {["National Curriculum", "UK Schools", "Parent Choice Award", "EduTech UK", "Ofsted Aligned"].map((name) => (
-              <span key={name} className="text-sm font-semibold text-primary/60 uppercase tracking-wider">{name}</span>
-            ))}
-          </div>
-        </div>
-      </FadeInSection>
 
       {/* ═══════════════════════════════════════════════════════
          SEND FRIENDLY SECTION
@@ -299,8 +287,8 @@ export default function Home() {
                 { icon: <Clock className="h-6 w-6 text-primary" />, title: "Learn anytime", desc: "Fit learning around your family schedule — mornings, evenings, or weekends." },
                 { icon: <Sun className="h-6 w-6 text-secondary" />, title: "Reduce homework stress", desc: "Turn frustrating homework battles into enjoyable learning moments." },
                 { icon: <BarChart3 className="h-6 w-6 text-emerald-600" />, title: "Track progress", desc: "See exactly how your child is progressing across every subject." },
-                { icon: <HomeIco className="h-6 w-6 text-purple-600" />, title: "Support learning at home", desc: "Feel confident helping your child, even if you&apos;re not a teacher." },
-                { icon: <Award className="h-6 w-6 text-primary" />, title: "Build confidence", desc: "Celebrate achievements and watch your child&apos;s self-belief grow." },
+                { icon: <HomeIco className="h-6 w-6 text-purple-600" />, title: "Support learning at home", desc: "Feel confident helping your child, even if you're not a teacher." },
+                { icon: <Award className="h-6 w-6 text-primary" />, title: "Build confidence", desc: "Celebrate achievements and watch your child's self-belief grow." },
                 { icon: <RefreshCw className="h-6 w-6 text-secondary" />, title: "Flexible around schedules", desc: "No fixed class times. Pause, rewind, and revisit whenever you need." },
                 { icon: <Users className="h-6 w-6 text-emerald-600" />, title: "Personalised for each child", desc: "Each child gets their own learning path, even on one account." },
                 { icon: <Heart className="h-6 w-6 text-purple-600" />, title: "Peace of mind", desc: "Safe, ad-free, and parent-controlled. No surprises." },
@@ -344,28 +332,8 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-              <div className="relative">
-                <div className="rounded-2xl bg-white p-6 shadow-lg border border-primary-100/20">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary to-secondary text-white text-lg font-bold">⭐</div>
-                    <div>
-                      <p className="text-sm font-semibold text-gray-900">What children say</p>
-                      <p className="text-xs text-gray-500">Real feedback from young learners</p>
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                    {[
-                      { quote: "I like that it doesn't tell me I'm wrong. It just helps me try again.", age: "Age 8" },
-                      { quote: "Mum says I actually ask to do learning now. I like the stars!", age: "Age 7" },
-                      { quote: "The dinosaur maths is my favourite. I learned times tables without noticing.", age: "Age 9" },
-                    ].map((t) => (
-                      <div key={t.quote} className="rounded-lg bg-primary-50/50 p-3">
-                        <p className="text-sm text-gray-700">&ldquo;{t.quote}&rdquo;</p>
-                        <p className="text-xs text-gray-400 mt-1">— {t.age}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+              <div className="relative flex justify-center">
+                <Image src="/images/presenter-001.webp" alt="" width={320} height={320} className="object-contain drop-shadow-lg" />
               </div>
             </div>
           </div>
@@ -418,7 +386,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center mb-8">
               <span className="text-xs font-semibold uppercase tracking-widest text-primary">Why Parents Choose Us</span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Trusted by UK Families</h2>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Built for UK Families</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
@@ -452,7 +420,7 @@ export default function Home() {
             <div className="mx-auto max-w-2xl text-center">
               <span className="text-xs font-semibold uppercase tracking-widest text-primary">Everything you need</span>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Powerful Features for Growing Minds</h2>
-              <p className="mt-2 text-base text-gray-600">KokoLearn combines personalised learning with proven educational methods.</p>
+              <p className="mt-2 text-base text-gray-600">KokoLearn combines personalised lessons with clear progress tracking for parents.</p>
             </div>
           </FadeInSection>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -477,30 +445,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ── STATS ── */}
-      <FadeInSection>
-        <div className="bg-gradient-to-r from-primary to-secondary py-6 relative overflow-hidden">
-          <div className="hidden xl:block absolute right-10 top-1/2 -translate-y-1/2 pointer-events-none">
-            <Image src="/images/presenter-004.webp" alt="" width={120} height={120} className="object-contain opacity-85" />
-          </div>
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 gap-4 text-center lg:grid-cols-4">
-              {[
-                { number: "10,000+", label: "Lessons created" },
-                { number: "5,000+", label: "Happy students" },
-                { number: "95%", label: "Engagement rate" },
-                { number: "4.9★", label: "Parent rating" },
-              ].map((stat) => (
-                <div key={stat.label} className="animate-pulse-soft">
-                  <div className="text-2xl font-bold text-white sm:text-3xl">{stat.number}</div>
-                  <div className="mt-0.5 text-xs text-primary-100">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </FadeInSection>
 
       {/* ═══════════════════════════════════════════════════════
          FUTURE ROADMAP
@@ -542,14 +486,14 @@ export default function Home() {
             <div className="mx-auto max-w-2xl text-center">
               <span className="text-xs font-semibold uppercase tracking-widest text-primary">Pricing</span>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Simple, Transparent Pricing</h2>
-              <p className="mt-2 text-base text-gray-600">Try free for 24 hours. Upgrade when you&apos;re ready. No hidden fees, no credit card required.</p>
+              <p className="mt-2 text-base text-gray-600">Try 2 lessons free. Upgrade when you&apos;re ready. No hidden fees, no credit card required.</p>
             </div>
           </FadeInSection>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { name: "24 Hour Trial", price: "£0", period: "24 hours free", popular: false, features: ["2 personalised lessons", "Voice narration", "Basic progress tracking"] },
-              { name: "Premium", price: "£9.99", period: "per month", popular: true, features: ["Unlimited lessons", "Voice narration", "Full progress reports", "1 child"] },
-              { name: "Family", price: "£19.99", period: "per month", popular: false, features: ["Everything in Premium", "Up to 4 children", "Shared dashboard", "Priority support"] },
+              { name: "Free Trial", price: "£0", period: "2 lessons", popular: false, features: ["2 personalised lessons", "Voice narration", "Basic progress tracking"], href: "/sign-up", cta: "Start Free Trial" },
+              { name: "Premium", price: "£9.99", period: "per month", popular: true, features: ["Unlimited lessons", "Voice narration", "Full progress reports", "1 child"], href: "/sign-up?plan=premium", cta: "Choose Premium" },
+              { name: "Family", price: "£19.99", period: "per month", popular: false, features: ["Everything in Premium", "Up to 4 children", "Shared dashboard", "Priority support"], href: "/sign-up?plan=family", cta: "Choose Family" },
             ].map((plan) => (
               <FadeInSection key={plan.name}>
                 <div className={`relative rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${plan.popular ? "border-2 border-primary bg-white shadow-lg shadow-primary/10" : "border border-primary-100/30 bg-white shadow-sm hover:shadow-md"}`}>
@@ -571,44 +515,9 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <Link href="/sign-up" className={`mt-4 block rounded-xl px-5 py-2.5 text-center text-sm font-semibold transition-all ${plan.popular ? "bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/25 hover:shadow-xl" : "border border-primary text-primary hover:bg-primary-50"}`}>
-                    Start Your Journey
+                  <Link href={plan.href} className={`mt-4 block rounded-xl px-5 py-2.5 text-center text-sm font-semibold transition-all ${plan.popular ? "bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/25 hover:shadow-xl" : "border border-primary text-primary hover:bg-primary-50"}`}>
+                    {plan.cta}
                   </Link>
-                </div>
-              </FadeInSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── TESTIMONIALS ── */}
-      <section className="bg-primary-50/20 py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInSection>
-            <div className="mx-auto max-w-2xl text-center">
-              <span className="text-xs font-semibold uppercase tracking-widest text-accent">Testimonials</span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">What Parents Say</h2>
-            </div>
-          </FadeInSection>
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
-            {[
-              { quote: "My son loves dinosaurs and used to hate maths. KokoLearn turned it into a Jurassic adventure — now he asks to do maths!", name: "Sarah", role: "Parent of 7-year-old" },
-              { quote: "The voice narration is a game-changer for my dyslexic daughter. She can finally learn independently without frustration.", name: "James", role: "Parent of 9-year-old" },
-              { quote: "We have four kids and one account. The individual learning paths mean everyone gets what they need, when they need it.", name: "Priya", role: "Parent of 4 children" },
-            ].map((t) => (
-              <FadeInSection key={t.name}>
-                <div className="rounded-2xl bg-white p-4 shadow-sm hover:shadow-lg transition-all duration-300 border border-primary-100/20">
-                  <div className="flex gap-1 mb-2">{[...Array(5)].map((_, j) => <Star key={j} className="h-3 w-3 fill-yellow-400 text-yellow-400" />)}</div>
-                  <p className="text-sm text-gray-600 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-                  <div className="mt-3 flex items-center gap-2">
-                    <div className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-primary-200">
-                      <Image src={`/images/avatar-${t.name.toLowerCase()}.jpg`} alt={t.name} width={36} height={36} className="object-cover rounded-full" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-gray-900">{t.name}</p>
-                      <p className="text-xs text-gray-500">{t.role}</p>
-                    </div>
-                  </div>
                 </div>
               </FadeInSection>
             ))}
@@ -621,7 +530,7 @@ export default function Home() {
         <section className="relative overflow-hidden bg-gradient-to-r from-primary to-secondary py-10">
           <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-white sm:text-3xl">Start your child&apos;s personalised learning journey today</h2>
-            <p className="mx-auto mt-2 max-w-2xl text-base text-white/80">Give your child the confidence to succeed. Try free for 24 hours — no credit card required.</p>
+            <p className="mx-auto mt-2 max-w-2xl text-base text-white/80">Give your child the confidence to succeed. Try 2 lessons free — no credit card required.</p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-primary shadow-lg hover:bg-gray-100 hover:shadow-xl transition-all hover:-translate-y-0.5">
                 Give Your Child The Confidence To Succeed <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -645,7 +554,7 @@ export default function Home() {
               <p className="mt-1 text-xs text-gray-500 leading-relaxed max-w-xs">
                 Helping children thrive through personalised learning. Curriculum-aligned support for KS1, KS2 and SEND learners.
               </p>
-              <p className="mt-1 text-xs text-gray-400">Operated by PAD-CIC and AiConsultancy.org.uk</p>
+              <p className="mt-1 text-xs text-gray-400">KokoLearn is a brand of AiConsultancy.org.uk (Grimsby)</p>
             </div>
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-primary">Product</h4>
@@ -663,7 +572,7 @@ export default function Home() {
               <ul className="mt-2 space-y-1.5 text-xs">
                 <li><Link href="/blog" className="text-gray-600 hover:text-primary transition-colors inline-block py-3">Blog</Link></li>
                 <li><Link href="/legal/faq" className="text-gray-600 hover:text-primary transition-colors inline-block py-3">FAQ</Link></li>
-                <li><a href="mailto:Support@AiConsultancy.org.uk?subject=KokoLearn%20Enquiry" className="text-gray-600 hover:text-primary transition-colors inline-block py-3">Contact</a></li>
+                <li><a href="mailto:support@kokolearn.org?subject=KokoLearn%20Enquiry" className="text-gray-600 hover:text-primary transition-colors inline-block py-3">Contact</a></li>
               </ul>
             </div>
             <div>
@@ -686,8 +595,7 @@ export default function Home() {
           </div>
           <div className="mt-4 border-t border-primary-100/50 pt-3 text-center">
             <div className="flex flex-wrap items-center justify-center gap-1 text-2xs text-gray-400">
-              <span>&copy; {new Date().getFullYear()} KokoLearn.org. A PAD-CIC initiative. Operated by AiConsultancy.org.uk (Grimsby).</span>
-              <Link href="/admin" className="text-2xs text-gray-400 hover:text-primary transition-colors ml-2 underline">Admin</Link>
+              <span>&copy; {new Date().getFullYear()} KokoLearn.org</span>
             </div>
           </div>
         </div>

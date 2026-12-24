@@ -7,7 +7,7 @@ KokoLearn is a UK home-learning service. Children work through lessons that adap
 ## Key pages
 
 - [Home](https://kokolearn.org): what KokoLearn is and how it works
-- [Pricing](https://kokolearn.org/pricing): plans, including a 24 hour free trial
+- [Pricing](https://kokolearn.org/pricing): plans, including a free trial of 2 lessons
 - [Curriculum](https://kokolearn.org/curriculum): how lessons map to the UK national curriculum
 - [For organisations](https://kokolearn.org/for-organisations): schools, tutoring and other organisations
 - [What parents see](https://kokolearn.org/what-parents-see): the parent view of progress

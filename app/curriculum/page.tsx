@@ -88,7 +88,7 @@ export default function CurriculumPage() {
         {/* CTA */}
         <div className="text-center">
           <Link href="/sign-up" className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-8 py-4 text-lg font-semibold text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
-            Start your FREE 24 Hour Trial
+            Start with 2 free lessons
             <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
           </Link>
           <p className="mt-2 text-xs text-gray-400">No credit card needed</p>
@@ -102,7 +102,6 @@ export default function CurriculumPage() {
         </div>
         <div className="mx-auto max-w-5xl px-4 text-center text-sm text-gray-400">
           <p>&copy; {new Date().getFullYear()} KokoLearn.org — Built by AiConsultancy.org.uk (Grimsby)</p>
-<div className="mt-4 text-center"><Link href="/admin" className="text-xs text-gray-400 hover:text-primary transition-colors">Admin</Link></div>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-4">
             <Link href="/" className="inline-flex items-center rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-white hover:bg-primary-600 transition-all">Home</Link>
             <Link href="/legal/privacy" className="text-primary hover:underline">Privacy</Link>
